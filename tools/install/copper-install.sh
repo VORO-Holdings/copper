@@ -46,7 +46,12 @@ stage=$(mktemp -d "$root/.stage.XXXXXXXX") || die 'cannot create staging directo
 if [ -z "$archive" ]; then
   [ -z "$checksums" ] || die '--checksums requires --archive'
   release="https://github.com/$repo/releases/download/$tag"
-  # The release ships bounded-size parts to keep downloads reliable.\n  : > "$stage/$asset"\n  for suffix in aa ab ac ad ae af ag; do\n    curl -fLsS --retry 2 --connect-timeout 15 --max-time 300 "$release/$asset.part-$suffix" -o "$stage/part-$suffix" || die "archive part $suffix download failed"\n    cat "$stage/part-$suffix" >> "$stage/$asset" || die 'archive assembly failed'\n  done
+  # The release ships bounded-size parts to keep downloads reliable.
+  : > "$stage/$asset"
+  for suffix in aa ab ac ad ae af ag; do
+    curl -fLsS --retry 2 --connect-timeout 15 --max-time 300 "$release/$asset.part-$suffix" -o "$stage/part-$suffix" || die "archive part $suffix download failed"
+    cat "$stage/part-$suffix" >> "$stage/$asset" || die 'archive assembly failed'
+  done
   curl -fLsS --retry 2 --connect-timeout 15 --max-time 60 "$release/SHA256SUMS.txt" -o "$stage/SHA256SUMS.txt" || die 'checksum download failed'
   archive="$stage/$asset"
   checksums="$stage/SHA256SUMS.txt"

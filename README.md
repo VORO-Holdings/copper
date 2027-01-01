@@ -19,7 +19,7 @@ The VORO systems-language SDK, derived from [Blood](https://github.com/anomalyco
 Copper SDK 0.1.0 is an early developer release for Apple Silicon macOS, not a general-availability OS or production-service migration. Install Apple Command Line Tools first (`xcode-select --install`). The pinned installer downloads the release and checks its SHA-256 before installing locally. No administrator access or API key is required for the compiler.
 
 ```sh
-d=$(mktemp -d) && curl -fsSL https://github.com/VORO-Holdings/copper/releases/download/copper-sdk-v0.1.0/install.sh -o "$d/install.sh" && sh "$d/install.sh" && export PATH="$HOME/.copper/bin:$PATH"
+d=$(mktemp -d) && curl -fsSL https://github.com/VORO-Holdings/copper/releases/download/copper-sdk-v0.1.0/install-online.sh -o "$d/install-online.sh" && sh "$d/install-online.sh" && export PATH="$HOME/.copper/bin:$PATH"
 ```
 
 [Release downloads, multipart archive and SHA-256 checksums](https://github.com/VORO-Holdings/copper/releases/tag/copper-sdk-v0.1.0). For subsequent shells, add `export PATH="$HOME/.copper/bin:$PATH"` to your shell configuration if desired. No shell profile is modified automatically.
