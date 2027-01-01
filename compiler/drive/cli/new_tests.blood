@@ -120,9 +120,9 @@ test "blood new: clean scaffold in TempDir writes UTF-8 LF files, valid manifest
 
         let out = new_cli_run(["new", proj.clone()], db.clone())
         assert out.code == 0u8
-        assert out.text.contains("created Blood package 'hello'")
-        assert !out.text.contains("blood load .") && out.text.contains("blood check") && out.text.contains("blood test")
-        assert out.text.contains("  blood run\n")
+        assert out.text.contains("created Copper package 'hello'")
+        assert !out.text.contains("copper load .") && out.text.contains("copper check") && out.text.contains("copper test")
+        assert out.text.contains("  copper run\n")
         assert !(std.sys.Fs.exists(db)?)
 
         let pkg_path = std.path.join_in(flavor, proj, "package.blood")
@@ -158,8 +158,8 @@ test "blood new: clean scaffold in TempDir writes UTF-8 LF files, valid manifest
         assert gi_txt == new_bin_gitignore("hello") && gi_txt.ends_with("/hello\n")
         assert ga_txt == "* text=auto eol=lf\n"
         assert agents_txt == new_agents_md() && agents_txt.lines().len() == 3u64
-        assert agents_txt.contains("blood guide") && agents_txt.contains("blood guide std")
-        assert agents_txt.contains("blood check") && agents_txt.contains("blood test")
+        assert agents_txt.contains("copper guide") && agents_txt.contains("copper guide std")
+        assert agents_txt.contains("copper check") && agents_txt.contains("copper test")
 
         // JSON mode in a second sibling directory
         let proj_json = std.path.join_in(flavor, root, "hello_json")
@@ -332,9 +332,9 @@ test "blood new: hyphen-to-underscore derivation, identifier validation, Unicode
 
         // OS-aware next steps formatting for Windows and POSIX, including shell metacharacter quoting.
         let win_steps = new_next_steps("hello", "hello", std.path.PathFlavor.Windows, ".exe")
-        assert win_steps.contains("  blood run\n") && !win_steps.contains("blood build")
+        assert win_steps.contains("  copper run\n") && !win_steps.contains("copper build")
         let posix_steps = new_next_steps("hello", "hello", std.path.PathFlavor.Posix, "")
-        assert posix_steps.contains("  blood run\n") && !posix_steps.contains("blood build")
+        assert posix_steps.contains("  copper run\n") && !posix_steps.contains("copper build")
         let d = "$"
         for meta_path in ["dir with space", "a${d}b", "a`b", "a&b", "a(b)", "a;b"] {
             let posix_meta = new_next_steps(meta_path, "app", .Posix, "")
@@ -577,9 +577,9 @@ test "blood new: --workspace scaffolds valid workspace.blood, skips package/main
         let ws_dir = std.path.join_in(flavor, root, "123-my-ws")
         let out = new_cli_run(["new", ws_dir.clone(), "--workspace"], db)
         assert out.code == 0u8
-        assert out.text.contains("created Blood workspace in $ws_dir")
-        assert !out.text.contains("blood load .") && !out.text.contains("blood build")
-        assert out.text.contains("blood new app") && out.text.contains("blood check") && out.text.contains("blood test")
+        assert out.text.contains("created Copper workspace in $ws_dir")
+        assert !out.text.contains("copper load .") && !out.text.contains("copper build")
+        assert out.text.contains("copper new app") && out.text.contains("copper check") && out.text.contains("copper test")
         assert !(std.sys.Fs.exists(db)?)
 
         let ws_path = std.path.join_in(flavor, ws_dir, "workspace.blood")
@@ -600,6 +600,7 @@ test "blood new: --workspace scaffolds valid workspace.blood, skips package/main
         assert gi_txt == new_gitignore()
         assert ga_txt == new_gitattributes()
         assert ag_txt == new_workspace_agents_md() && ag_txt.contains("workspace.blood")
+        assert ag_txt.contains("copper guide") && ag_txt.contains("copper check") && ag_txt.contains("copper test")
 
         // JSON mode preserves exact schema {ok, name, dir, files} with empty workspace name.
         let ws_json_dir = std.path.join_in(flavor, root, "ws_json")
@@ -612,7 +613,7 @@ test "blood new: --workspace scaffolds valid workspace.blood, skips package/main
 
         // Workspace next steps for POSIX, Windows, and ".".
         let here_ws = new_workspace_next_steps(".", std.path.PathFlavor.Posix)
-        assert here_ws.contains("created Blood workspace in .\n") && !here_ws.contains("  cd ") && !here_ws.contains("blood load .")
+        assert here_ws.contains("created Copper workspace in .\n") && !here_ws.contains("  cd ") && !here_ws.contains("copper load .")
         let dash_posix = new_workspace_next_steps("-ws", std.path.PathFlavor.Posix)
         assert dash_posix.contains("  cd ./-ws\n")
         let bracket_win = new_workspace_next_steps("ws[1]", std.path.PathFlavor.Windows)
@@ -631,9 +632,9 @@ test "blood new: --lib scaffolds entry-free manifest and pure lib.blood, checks 
         let lib_dir = std.path.join_in(flavor, root, "my-lib")
         let out = new_cli_run(["new", lib_dir.clone(), "--lib"], db.clone())
         assert out.code == 0u8
-        assert out.text.contains("created Blood library 'my_lib' in $lib_dir\n")
-        assert !out.text.contains("blood load .") && !out.text.contains("blood build")
-        assert out.text.contains("blood check") && out.text.contains("blood test")
+        assert out.text.contains("created Copper library 'my_lib' in $lib_dir\n")
+        assert !out.text.contains("copper load .") && !out.text.contains("copper build")
+        assert out.text.contains("copper check") && out.text.contains("copper test")
         assert !(std.sys.Fs.exists(db)?)
 
         let pkg_path = std.path.join_in(flavor, lib_dir, "package.blood")
@@ -670,7 +671,7 @@ test "blood new: --lib scaffolds entry-free manifest and pure lib.blood, checks 
         // Explicit --name overrides the derived directory name.
         let named_dir = std.path.join_in(flavor, root, "foo")
         let r_named = new_cli_run(["new", named_dir.clone(), "--lib", "--name", "bar"], db.clone())
-        assert r_named.code == 0u8 && r_named.text.contains("created Blood library 'bar' in $named_dir\n")
+        assert r_named.code == 0u8 && r_named.text.contains("created Copper library 'bar' in $named_dir\n")
         let named_mf = blood.drive_core.pkg_decode(std.sys.Fs.read_text(std.path.join_in(flavor, named_dir, "package.blood"))?)?
         assert named_mf.name == "bar" && named_mf.entry == ""
         assert blood.parse(std.sys.Fs.read_text(std.path.join_in(flavor, named_dir, "lib.blood"))?)?.ns == "bar"
@@ -710,7 +711,7 @@ test "blood new: --lib scaffolds entry-free manifest and pure lib.blood, checks 
 
         // Library next steps for POSIX, Windows, and ".".
         let here_lib = new_lib_next_steps(".", "my_lib", std.path.PathFlavor.Posix)
-        assert here_lib == "created Blood library 'my_lib' in .\n\nNext steps:\n  blood check\n  blood test\n"
+        assert here_lib == "created Copper library 'my_lib' in .\n\nNext steps:\n  copper check\n  copper test\n"
         let dash_posix = new_lib_next_steps("-lib", "my_lib", std.path.PathFlavor.Posix)
         assert dash_posix.contains("  cd ./-lib\n")
         let bracket_win = new_lib_next_steps("lib[1]", "my_lib", std.path.PathFlavor.Windows)
@@ -879,8 +880,8 @@ test "blood new: omitted PATH and explicit '.' scaffold in-place and derive pack
         provide { PfPosixCwd } { let _ = PfPosixCwd.chdir(d_omit.clone())? }
         let r_omit = new_cli_run(["new"], "unused")
         assert r_omit.code == 0u8
-        assert r_omit.text.contains("created Blood package 'my_in_place' in .\n")
-        assert !r_omit.text.contains("  cd ") && !r_omit.text.contains("blood load .")
+        assert r_omit.text.contains("created Copper package 'my_in_place' in .\n")
+        assert !r_omit.text.contains("  cd ") && !r_omit.text.contains("copper load .")
         let mf_omit = blood.drive_core.pkg_decode(std.sys.Fs.read_text(std.path.join_in(flavor, d_omit, "package.blood"))?)?
         assert mf_omit.name == "my_in_place" && mf_omit.entry == "my_in_place.main"
 
@@ -890,7 +891,7 @@ test "blood new: omitted PATH and explicit '.' scaffold in-place and derive pack
         provide { PfPosixCwd } { let _ = PfPosixCwd.chdir(d_dot.clone())? }
         let r_dot = new_cli_run(["new", "."], "unused")
         assert r_dot.code == 0u8
-        assert r_dot.text.contains("created Blood package 'explicit_dot' in .\n")
+        assert r_dot.text.contains("created Copper package 'explicit_dot' in .\n")
         assert !r_dot.text.contains("  cd ")
         let mf_dot = blood.drive_core.pkg_decode(std.sys.Fs.read_text(std.path.join_in(flavor, d_dot, "package.blood"))?)?
         assert mf_dot.name == "explicit_dot"
@@ -914,7 +915,7 @@ test "blood new: omitted PATH and explicit '.' scaffold in-place and derive pack
         provide { PfPosixCwd } { let _ = PfPosixCwd.chdir(d_ws.clone())? }
         let r_ws = new_cli_run(["new", "--workspace"], "unused")
         assert r_ws.code == 0u8
-        assert r_ws.text.contains("created Blood workspace in .\n") && !r_ws.text.contains("  cd ")
+        assert r_ws.text.contains("created Copper workspace in .\n") && !r_ws.text.contains("  cd ")
         assert std.sys.Fs.read_text(readme)? == "# keep\n"
         assert !(std.sys.Fs.exists(std.path.join_in(flavor, d_ws, "package.blood"))?)
         assert !(std.sys.Fs.exists(std.path.join_in(flavor, d_ws, "main.blood"))?)
@@ -938,7 +939,7 @@ test "blood new: omitted PATH and explicit '.' scaffold in-place and derive pack
         provide { PfPosixCwd } { let _ = PfPosixCwd.chdir(d_lib.clone())? }
         let r_lib = new_cli_run(["new", "--lib"], "unused")
         assert r_lib.code == 0u8
-        assert r_lib.text.contains("created Blood library 'my_lib_here' in .\n") && !r_lib.text.contains("  cd ")
+        assert r_lib.text.contains("created Copper library 'my_lib_here' in .\n") && !r_lib.text.contains("  cd ")
         let lib_mf = blood.drive_core.pkg_decode(std.sys.Fs.read_text(std.path.join_in(flavor, d_lib, "package.blood"))?)?
         assert lib_mf.name == "my_lib_here" && lib_mf.entry == ""
         assert std.sys.Fs.exists(std.path.join_in(flavor, d_lib, "lib.blood"))?

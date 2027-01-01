@@ -1041,6 +1041,7 @@ test "scalpel drive: new sorts scaffold files, strips dir prefix, and shares nex
                 && files[4].path == "extra.txt"
                 && files[5].path == "alpha.txt"
                 && next_steps.len() == 4
+                && next_steps[1].text == "copper check" && next_steps[2].text == "copper test" && next_steps[3].text == "copper run"
         _ => false
     }
     let dot_plan = NewPlan { dir: ".", name: "here", files: ["./lib.blood", "./package.blood"] }
@@ -1049,12 +1050,12 @@ test "scalpel drive: new sorts scaffold files, strips dir prefix, and shares nex
             kind == "library" && files[0].path == "lib.blood" && files[1].path == "package.blood" && next_steps.len() == 2
         _ => false
     }
-    let want_bin = "created Blood package 'demo' in demo\n\nNext steps:\n"
-    want_bin.push("  cd ./demo\n  blood check\n  blood test\n  blood run\n")
+    let want_bin = "created Copper package 'demo' in demo\n\nNext steps:\n"
+    want_bin.push("  cd ./demo\n  copper check\n  copper test\n  copper run\n")
     assert new_next_steps("demo", "demo", .Posix, "") == want_bin
-    assert new_lib_next_steps(".", "demo", .Posix) == "created Blood library 'demo' in .\n\nNext steps:\n  blood check\n  blood test\n"
-    let want_ws = "created Blood workspace in ws\n\nNext steps:\n  cd ./ws\n  blood new app\n"
-    want_ws.push("  # add \"app\" to members in workspace.blood\n  blood check\n  blood test\n")
+    assert new_lib_next_steps(".", "demo", .Posix) == "created Copper library 'demo' in .\n\nNext steps:\n  copper check\n  copper test\n"
+    let want_ws = "created Copper workspace in ws\n\nNext steps:\n  cd ./ws\n  copper new app\n"
+    want_ws.push("  # add \"app\" to members in workspace.blood\n  copper check\n  copper test\n")
     assert new_workspace_next_steps("ws", .Posix) == want_ws
 
     provide { std.os.Libc, std.sys.SystemFs } {
