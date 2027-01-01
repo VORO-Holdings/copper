@@ -154,6 +154,7 @@ for tests), `std.Log` (service; `log` provides sinks), `cli` (`cli.Command` CLI 
 
 | Package | Purpose | Authority |
 |---|---|---|
+| `carbon` (early) | HTML components and theme tokens for Copper applications | pure |
 | `ui` | native windows on macOS, Linux and Windows, plus iOS, Android and the web | `ffi` |
 | `ui.app` | runs a desktop `ui` app | `ffi` (via dep) |
 | `ui.desktop` | file dialogs, links, dock badges and notifications on macOS; dialogs and links on Windows | `ffi` |

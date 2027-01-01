@@ -19,7 +19,7 @@ The VORO systems-language SDK, derived from [Blood](https://github.com/anomalyco
 The 0.1.2 developer preview supports Apple Silicon Macs. Install Apple Command Line Tools first with `xcode-select --install` if needed. The command below checks the installer hash. The installer then verifies one complete SDK archive before extracting it. No administrator privileges, model account or shell profile edits are needed.
 
 ```sh
-d=$(mktemp -d) && curl -fsSL https://github.com/VORO-Holdings/copper/releases/download/copper-sdk-v0.1.2/install.sh -o "$d/install.sh" && test "$(shasum -a 256 "$d/install.sh" | cut -d' ' -f1)" = 87c9467542b869bd3fa6020cfcddb124a36f90d78a1e5d50c6cfb32bd1142272 && sh "$d/install.sh" && export PATH="${COPPER_HOME:-$HOME/.copper}/bin:$PATH"
+d=$(mktemp -d) && curl -fsSL https://github.com/VORO-Holdings/copper/releases/download/copper-sdk-v0.1.2/install.sh -o "$d/install.sh" && test "$(shasum -a 256 "$d/install.sh" | cut -d' ' -f1)" = 1a162a195caf89e431275e02a906d420104ecb001594dd8d225ac395fa8b63df && sh "$d/install.sh" && export PATH="${COPPER_HOME:-$HOME/.copper}/bin:$PATH"
 ```
 
 To use Copper in a new shell, run `export PATH="$HOME/.copper/bin:$PATH"`. Set `COPPER_HOME` before setup to choose a different absolute installation directory. See the [installer source](tools/install/copper-install.sh) and [release notes](docs/copper/RELEASE-0.1.2.md) for offline setup and rollback.
@@ -49,6 +49,8 @@ Use `copper new my-lib --lib` for a library or `copper new studio --workspace` f
 Build the [Cashflow example from source](examples/voro-cashflow/) to try `--v2`. It returns decimal strings that a BigInt reader can subtract exactly. SDK 0.1.2 and the standalone Cashflow archive include this example and its verifier. The two-argument form still emits numeric JSON. [Try the same inputs in the browser](https://voro.capital/research/copper/labs?lab=probe).
 
 ## Carbon components
+
+Run `copper pkg search carbon` to find the package in the compiler catalog.
 
 Open the [offline component gallery](https://github.com/VORO-Holdings/copper/releases/download/copper-sdk-v0.1.2/Carbon-Gallery.html) in your browser or generate it from the SDK. This command copies the starter into a new working directory and builds it locally.
 

@@ -1439,7 +1439,7 @@ pub fn cli_help_all() -> str {
     }
     let globals = std.text.join(global_flag_helps(GlobalFlagScope {}), ", ")
     out.push("\nGlobal flags: $globals\n")
-    out.push("Run 'blood --help' for the everyday verbs.\n")
+    out.push("Run 'copper --help' for the everyday verbs.\n")
     out
 }
 

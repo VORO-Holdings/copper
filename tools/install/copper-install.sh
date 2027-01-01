@@ -7,7 +7,7 @@ tag=copper-sdk-v0.1.2
 repo=VORO-Holdings/copper
 asset=Copper-0.1.2-macos-arm64.tar.gz
 root=${COPPER_HOME:-"$HOME/.copper"}
-pinned=28f853d1a7d92549c4f63c37084c69da7e3974d928d242d8b7f25f276579abac
+pinned=4039e6947b1f29da34c20e0b30a9e444cfc9317ffac5b8b0d2f5cc0d277c77c9
 archive=
 checksums=
 die() { printf 'copper-install: %s\n' "$*" >&2; exit 1; }

@@ -1,22 +1,22 @@
 # Copper SDK 0.1.2
 
-This Apple Silicon developer preview updates the command suggestions and generated project instructions for applications, libraries and workspaces. Cashflow now includes a decimal-string JSON option and a JavaScript reader. The Carbon example contains its source, tests and an offline gallery.
+This Apple Silicon developer preview updates the command suggestions and generated project instructions for applications, libraries and workspaces. Cashflow now includes a decimal-string JSON option and a JavaScript reader. Run `copper pkg search carbon` to find Carbon in the package catalog. The SDK includes its source, tests and an offline gallery.
 
 ## Install
 
 Start on an Apple Silicon Mac with Apple Command Line Tools. Run `xcode-select --install` first if needed. This command checks the installer before running it. The installer checks the archive before extraction. It leaves shell profiles and older versions in place.
 
 ```sh
-d=$(mktemp -d) && curl -fsSL https://github.com/VORO-Holdings/copper/releases/download/copper-sdk-v0.1.2/install.sh -o "$d/install.sh" && test "$(shasum -a 256 "$d/install.sh" | cut -d' ' -f1)" = 87c9467542b869bd3fa6020cfcddb124a36f90d78a1e5d50c6cfb32bd1142272 && sh "$d/install.sh" && export PATH="${COPPER_HOME:-$HOME/.copper}/bin:$PATH"
+d=$(mktemp -d) && curl -fsSL https://github.com/VORO-Holdings/copper/releases/download/copper-sdk-v0.1.2/install.sh -o "$d/install.sh" && test "$(shasum -a 256 "$d/install.sh" | cut -d' ' -f1)" = 1a162a195caf89e431275e02a906d420104ecb001594dd8d225ac395fa8b63df && sh "$d/install.sh" && export PATH="${COPPER_HOME:-$HOME/.copper}/bin:$PATH"
 ```
 
 For an offline installation, download [the installer](https://github.com/VORO-Holdings/copper/releases/download/copper-sdk-v0.1.2/install.sh), [the complete SDK](https://github.com/VORO-Holdings/copper/releases/download/copper-sdk-v0.1.2/Copper-0.1.2-macos-arm64.tar.gz) and [the checksum list](https://github.com/VORO-Holdings/copper/releases/download/copper-sdk-v0.1.2/SHA256SUMS.txt) into the same directory. Then run the following command.
 
 ```sh
-test "$(shasum -a 256 install.sh | cut -d' ' -f1)" = 87c9467542b869bd3fa6020cfcddb124a36f90d78a1e5d50c6cfb32bd1142272 && sh install.sh --archive Copper-0.1.2-macos-arm64.tar.gz --checksums SHA256SUMS.txt
+test "$(shasum -a 256 install.sh | cut -d' ' -f1)" = 1a162a195caf89e431275e02a906d420104ecb001594dd8d225ac395fa8b63df && sh install.sh --archive Copper-0.1.2-macos-arm64.tar.gz --checksums SHA256SUMS.txt
 ```
 
-The archive SHA-256 is `28f853d1a7d92549c4f63c37084c69da7e3974d928d242d8b7f25f276579abac`. With all eight release assets together, run `shasum -a 256 -c SHA256SUMS.txt` to verify the seven payloads. GitHub generates its source downloads separately.
+The archive SHA-256 is `4039e6947b1f29da34c20e0b30a9e444cfc9317ffac5b8b0d2f5cc0d277c77c9`. With all eight release assets together, run `shasum -a 256 -c SHA256SUMS.txt` to verify the seven payloads. GitHub generates its source downloads separately.
 
 ## Reproduce a one-cent difference
 
@@ -32,7 +32,7 @@ The expected result contains `"net_cents":"1"`. To verify the complete grid, run
 
 ## Versions and trust
 
-SDK 0.1.2 wraps compiler `copper 0.0.30 (#645759a4, store vintage #0a10e4f8)` with its sealed standard library. [Compiler source](https://github.com/VORO-Holdings/copper/tree/2cc9410d55533de6d4bcdaf1170ab0c64f5468d9) retains the Blood 0.0.30 language semantics. Cassie retains its 1.0.0 executable. Its model access is optional. The examples use synthetic inputs and have no account access.
+SDK 0.1.2 wraps compiler `copper 0.0.30 (#645759a4, store vintage #0a10e4f8)` with its sealed standard library. [Compiler source](https://github.com/VORO-Holdings/copper/tree/e72179f224b5ed5734bb4782838cf1a31b47bb2b) retains the Blood 0.0.30 language semantics. Cassie retains its 1.0.0 executable. Its model access is optional. The examples use synthetic inputs and have no account access.
 
 The compiler and Cassie carry ad hoc signatures. This developer preview has no Apple notarization. Apple Silicon macOS is the only binary target for this preview.
 

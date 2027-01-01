@@ -105,7 +105,7 @@ test "blood new: CLI parse, NoStore policy, help/guide wiring, and no-project by
         let vh = verb_help("new")
         assert vh.contains("[PATH] [--name PKG] [--lib | --workspace]") && vh.contains("--name=") && vh.contains("--lib") && vh.contains("--workspace")
         let g = guide_text()
-        assert g.len() <= GUIDE_BYTE_CAP && g.contains("blood new") && g.contains("new")
+        assert g.len() <= GUIDE_BYTE_CAP && g.contains("copper new") && g.contains("new")
     }
 }
 
@@ -1197,14 +1197,14 @@ test "b1006: new_validate_pkg_name accepts dotted identifiers and rejects malfor
         NewError.BadPath { .. } | NewError.ReservedName { .. } | NewError.BadPackageName { .. } | NewError.AlreadyExists { .. } | NewError.NotADir { .. } | NewError.Io { .. } => false
     }
     assert is_reserved
-    let bad_char_why: str = try {
+    let rejected_bad_char: bool = try {
         let _ = new_validate_pkg_name("a!")?
-        ""
+        false
     } catch {
-        NewError.BadPackageName { why, .. } => why
-        _ => ""
+        NewError.BadPackageName { why, .. } => why == "must contain only ASCII letters, digits, '_', and '.'"
+        other => fail other
     }
-    assert bad_char_why == "must contain only ASCII letters, digits, '_', and '.'"
+    assert rejected_bad_char
 }
 
 test "b1733: new_write_entries_pinned rolls back earlier created files when a later entry already exists (or is a symlink)" {
@@ -2044,7 +2044,8 @@ priv layer NewHideTrackFs(move state: std.sync.Shared<std.sync.Mutex<NewHideProb
         let leaf: str = try {
             std.path.file_name_in(std.path.host_flavor(), path)?
         } catch {
-            NotFound {} => ""
+            // A path with no file name cannot be the hidden manifest or AGENTS.md.
+            NotFound {} => { return std.sys.Fs.exists(path)? }
         }
         let hidden: bool = std.sync.Shared.with_mutex<NewHideProbeState, bool>(state, |mut st: NewHideProbeState| -> bool {
             if st.hide_leaf == leaf {
