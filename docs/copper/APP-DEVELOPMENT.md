@@ -1,41 +1,67 @@
-# Build apps with Copper
+# Build your first Copper application
 
-Copper SDK is the VORO fork of Blood, with Cassie Taylor, VORO SyntheticBeing™ (openly synthetic Agentic Managing Partner), integrated as the coding assistant. Copper SDK 0.1.0 uses the v0.0.30 language semantics and retains `.blood`/ `package.blood` source compatibility. This deliberately avoids introducing a syntax fork before a compatibility test suite exists.
+[Install the SDK](https://github.com/VORO-Holdings/copper#install) on an Apple Silicon Mac with Apple Command Line Tools. The SDK ships the native compiler and its exact sealed standard library together. Copper SDK 0.1.1 uses Blood 0.0.30 language semantics. You will see `.blood` files and some upstream diagnostic names.
 
-## Start a project
+## Start with an executable
 
 ```sh
-copper new my-app
-cd my-app
+copper new hello
+cd hello
 copper check
 copper test
 copper lint
 copper run
-copper build -o my-app
+copper build -o hello
+./hello
 ```
 
-Use `copper new my-lib --lib` for reusable packages and `copper new my-workspace --workspace` for multiple applications. Native compiler options include executable, C ABI library, static library and WebAssembly targets; check `copper build -h` and platform requirements.
+A package has a `package.blood` manifest. Its entry specifies the function that runs. Use `copper new shared --lib` to create a library or `copper new studio --workspace` to group packages under `workspace.blood`. Start those commands in the parent directory where you want the new project.
 
-## Cassie
+## Build the Carbon component gallery
+
+The full SDK includes a writable example you can copy into a new directory. Use a fresh destination for each command.
+
+```sh
+mkdir my-carbon && cp -R "${COPPER_HOME:-$HOME/.copper}/current/examples/carbon/." my-carbon/ && cd my-carbon && copper test pkg/carbon/ && copper build carbon_gallery.main -o ../carbon-demo && ../carbon-demo > index.html && open index.html
+```
+
+The [component reference](https://github.com/VORO-Holdings/copper/blob/main/pkg/carbon/README.md) covers all ten components. The gallery uses Copper to render the document and CSS. A small embedded browser script connects the previews and theme selector. It runs locally without a web server.
+
+## Run either command-line example
+
+From a fresh working directory, copy the sample of interest. These programs use synthetic inputs. They cannot reach an account, change a decision or place an order.
+
+```sh
+mkdir cashflow && cp -R "${COPPER_HOME:-$HOME/.copper}/current/examples/voro-cashflow/." cashflow/ && (cd cashflow && copper test && copper build -o cashflow && ./cashflow 120000 35500)
+```
+
+The whole-cent result should contain `"net_cents":84500`.
+
+```sh
+mkdir underwriting && cp -R "${COPPER_HOME:-$HOME/.copper}/current/examples/voro-underwriting/." underwriting/ && (cd underwriting && copper test && copper build -o underwriting && ./underwriting 890000 35 142000 37000 9000 6.5 20 15000 20000)
+```
+
+## Optional Cassie connection
+
+Cassie is VORO’s AI coding assistant. The compiler works offline without Cassie or a model account. To use a local OpenAI-compatible endpoint, replace the model identifier with one installed on your server.
 
 ```sh
 export COPPER_BASE_URL=http://127.0.0.1:11434/v1
-export COPPER_MODEL='your-installed-model'
+export COPPER_MODEL=your-installed-model
 cassie models
 cassie tui
-cassie ask 'Create a Copper function with explicit errors and tests for an asset registry.'
 ```
 
-For an OpenAI-compatible cloud endpoint, use HTTPS and set `COPPER_API_KEY` in your shell or secret manager. Model credentials must not be committed. No automatic execution, file mutation or financial activity is performed by Cassie. Review every proposal, write it to your project and run check/test/lint/build.
+For a remote provider use HTTPS and supply `COPPER_API_KEY` through your environment. The chosen provider receives your prompts. Review generated code, then run checks and tests before executing it. Keep credentials and private data out of examples and issues.
 
-## Production integration
+## Troubleshooting and rollback
 
-- Build and test small native pure-domain libraries first, expose validated JSON or C ABI contracts, and benchmark in a shadow environment against the existing VORO service.
-- Use the included VORO Cashflow sample as the initial deterministic integration boundary. It is a reference, not a substitute for full investment underwriting.
-- Keep current VORO OS, Work, Asset Intelligence and web platform production routes intact until parity, error behavior, auth, auditability, load testing, dependency security, observability and rollback are demonstrated for each replacement.
-- Pin the SDK release and archive digest. Do not use upstream automatic updates for Copper. Preserve upstream notices. No GitHub Actions or unapproved infrastructure.
-- Copper compiler remains pre-1.0; treat compatibility and production rollout as gated, not guaranteed by branding alone.
+- If `copper` is missing after reopening a shell, run `export PATH="${COPPER_HOME:-$HOME/.copper}/bin:$PATH"`.
+- A missing compiler toolchain usually means Apple Command Line Tools need installing. Run `xcode-select --install` and finish setup before retrying.
+- If a checksum fails, discard the unverified copy and fetch the same tagged release again. Never substitute a different compiler or standard library.
+- The installer preserves older directories under `versions`. To use a previously installed 0.1.0 for this shell, prepend `$HOME/.copper/versions/0.1.0` to PATH and check `copper --version`. A fresh shell returns to your usual setup.
+- The SDK installer changes no shell configuration. To stop using Copper, remove its PATH entry from your environment. Review any user projects before removing an installation directory.
 
-## Acceptance
+## Work on the compiler
 
-Every proposed Copper app needs a checked source commit, tests for normal/error cases, an actual native/target build, smoke test, recorded dependencies and permissions, and a reversible rollout. For finance, trading, legal and asset commitments, preserve explicit human authorization and audit trail.
+Clone the [public source](https://github.com/VORO-Holdings/copper) and read [the contributor guide](https://github.com/VORO-Holdings/copper/blob/main/CONTRIBUTING.md). Preserve upstream licenses and notices. Use a dedicated cache for local source builds. The matching seed compiler is Blood 0.0.30. Upstream release automation and update channels are separate from Copper distributions.

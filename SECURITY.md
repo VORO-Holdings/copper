@@ -1,3 +1,3 @@
-# Security
+# Copper security
 
-Please report potential Copper vulnerabilities through GitHub private security advisories, when available, or the contact channel on https://voro.capital. Do not include credentials, personal records or private model outputs in public issues. Copper is pre-1.0; validate the release and your own applications before deploying them.
+Follow the [Copper security policy](.github/SECURITY.md) to report a suspected vulnerability privately. Keep details out of public issues, pull requests and discussions.

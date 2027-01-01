@@ -1,0 +1,8 @@
+/// Carbon components for HTML documents. All inputs are text, enums or numbers.
+Package {
+    name: "carbon"
+    src: "."
+    caps: []
+    test_caps: []
+    deps: [Dep { name: "html" }]
+}

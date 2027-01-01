@@ -1,0 +1,43 @@
+namespace carbon_gallery
+
+priv fn interactions() -> str {
+    """
+    const one = s => document.querySelector(s);
+    const each = (s,fn) => document.querySelectorAll(s).forEach(fn);
+    const theme = one('[name=theme]');
+    function applyTheme() {
+      document.documentElement.dataset.theme = theme.value.toLowerCase();
+      each('.sw', el => {el.nextElementSibling.nextElementSibling.textContent =
+        getComputedStyle(document.documentElement).getPropertyValue(el.dataset.token).trim()});
+    }
+    theme.addEventListener('change',applyTheme);
+    matchMedia('(prefers-color-scheme: dark)').addEventListener('change', applyTheme);
+    applyTheme();
+    function navigate() {
+      const target = ['#components','#tokens','#usage'].includes(location.hash) ? location.hash : '#components';
+      each('.tabs a',el => {if (el.hash===target) el.setAttribute('aria-current','page'); else el.removeAttribute('aria-current')});
+      each('section[data-view]',el => el.hidden = '#'+el.id!==target);
+    }
+    each('.tabs a',el=>el.addEventListener('click',evt=>{if(evt.ctrlKey||evt.metaKey||evt.shiftKey)return;evt.preventDefault();history.pushState(null,'',el.hash);navigate()}));
+    window.addEventListener('hashchange',navigate);
+    window.addEventListener('popstate',navigate);
+    navigate();
+    const report = one('#response .vc-notice');
+    const buttons = document.querySelectorAll('#actions button');
+    const project = one('[name=project]');
+    const mode = one('[name=mode]');
+    const local = one('[name=local]');
+    function describe() {
+      report.textContent = (project.value.trim() || 'Untitled')+' · '+mode.value+' · '+(local.checked?'Offline':'Online preview');
+    }
+    [project,mode,local].forEach(el=>el.addEventListener('input',describe));
+    buttons[0].onclick = () => {describe();report.textContent='Preview ready. '+report.textContent};
+    buttons[1].onclick = () => {project.value='Northstar';local.checked=true;mode.selectedIndex=0;report.textContent='Preview reset.'};
+    const progress = one('progress');
+    one('#progress button').onclick = () => {
+      const n = progress.value === 100 ? 0 : progress.value+25;
+      progress.value=n; progress.textContent=n+'%'; one('.vc-progress b').textContent=n+'%';
+      one('#progress button').textContent = n===100 ? 'Start again':'Advance';
+    };
+    """
+}

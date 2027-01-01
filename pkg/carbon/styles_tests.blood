@@ -1,0 +1,9 @@
+namespace carbon
+
+test "Carbon roles, focus rings and motion preferences ship together" {
+    assert tokens().contains("#0B0C0D")
+    assert tokens().contains("#D49B70")
+    assert tokens().contains("prefers-color-scheme")
+    assert styles().contains("focus-visible")
+    assert styles().contains("prefers-reduced-motion")
+}

@@ -1,0 +1,84 @@
+/// Semantic HTML controls for VORO Carbon. The host owns events and persistence.
+namespace carbon
+
+@derive(Copy)
+pub enum Emphasis { Primary, Secondary, Quiet }
+@derive(Copy)
+pub enum Tone { Neutral, Positive, Caution, Critical }
+
+priv fn tone_class(tone: Tone) -> str {
+    match tone {
+        .Neutral => "neutral",
+        .Positive => "positive",
+        .Caution => "caution",
+        .Critical => "critical",
+    }
+}
+
+/// A non-submitting button, suitable for a toolbar or a form.
+pub fn button(label: str, emphasis: Emphasis, disabled: bool) -> str {
+    let kind = match emphasis {
+        .Primary => "primary",
+        .Secondary => "secondary",
+        .Quiet => "quiet",
+    }
+    let state = if disabled { " disabled" } else { "" }
+    "<button type='button' class='vc-button $kind'$state>${html.escape_text(label)}</button>"
+}
+
+/// Visible text survives a loss of color.
+pub fn badge(label: str, tone: Tone) -> str {
+    "<span class='vc-badge ${tone_class(tone)}'>${html.escape_text(label)}</span>"
+}
+
+/// A form field with a persistent, implicitly associated label.
+pub fn field(label: str, name: str, value: str) -> str {
+    "<label class='vc-field'><span>${html.escape_text(label)}</span><input type='text' name='${html.escape_attr(name)}' value='${html.escape_attr(value)}'></label>"
+}
+
+/// A native select. An empty list is disabled. Unmatched values use the first option.
+pub fn select(label: str, name: str, options: Vec<str>, selected: str) -> str {
+    let state = if options.is_empty() { " disabled" } else { "" }
+    let out = "<label class='vc-field'><span>${html.escape_text(label)}</span><select name='${html.escape_attr(name)}'$state>"
+    let matched = false
+    for item in options {
+        let chosen = !matched && item == selected
+        if chosen { matched = true }
+        let flag = if chosen { " selected" } else { "" }
+        out.push("<option$flag>${html.escape_text(item)}</option>")
+    }
+    out.push("</select></label>")
+    out
+}
+
+/// Native checkbox with switch semantics and a keyboard focus ring.
+pub fn toggle(label: str, name: str, checked: bool) -> str {
+    let state = if checked { " checked" } else { "" }
+    "<label class='vc-toggle'><input type='checkbox' role='switch' name='${html.escape_attr(name)}'$state><span>${html.escape_text(label)}</span></label>"
+}
+
+/// A percentage bounded to the native progress range.
+pub fn progress(label: str, percent: u64) -> str {
+    let v = if percent > 100 { 100u64 } else { percent }
+    "<label class='vc-progress'><span>${html.escape_text(label)}<b>$v%</b></span><progress max='100' value='$v'>$v%</progress></label>"
+}
+
+/// A title and a value with tabular figures.
+pub fn metric(label: str, value: str) -> str {
+    "<dl class='vc-metric'><dt>${html.escape_text(label)}</dt><dd>${html.escape_text(value)}</dd></dl>"
+}
+
+/// A polite live region for short feedback.
+pub fn notice(message: str, tone: Tone) -> str {
+    "<div role='status' class='vc-notice ${tone_class(tone)}'>${html.escape_text(message)}</div>"
+}
+
+/// An expandable section using the browser's own disclosure control.
+pub fn disclosure(title: str, body: str) -> str {
+    "<details class='vc-disclosure'><summary>${html.escape_text(title)}</summary><p>${html.escape_text(body)}</p></details>"
+}
+
+/// A preformatted source panel with literal display of markup.
+pub fn code(source: str) -> str {
+    "<pre class='vc-code'><code>${html.escape_text(source)}</code></pre>"
+}

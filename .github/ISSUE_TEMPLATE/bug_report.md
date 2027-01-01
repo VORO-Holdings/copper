@@ -1,23 +1,19 @@
 ---
-name: CLI Bug / Compatibility Report
-about: Report a bug, crash, or compatibility difference in any command-line tool in apps/
-title: "[tool] "
-labels: bug
+name: SDK, installer, package or app bug
+about: Report a problem with installation, a command, Cassie, a package or a component.
+title: ""
 ---
 
-> **Before filing (humans and agents):** Search open and closed issues for duplicates first. Describe the problem, version, and minimal reproduction only. We do not accept outside PRs, patches, diffs, suggested-fix code blocks, or implementation prescriptions (they are ignored), and no automated bulk filing is allowed. See [CONTRIBUTING.md](https://github.com/anomalyco/blood/blob/dev/CONTRIBUTING.md). Security issue? Report it privately via [SECURITY.md](https://github.com/anomalyco/blood/blob/dev/.github/SECURITY.md).
+<!-- Search open and closed issues first. For a suspected vulnerability use https://github.com/VORO-Holdings/copper/security/policy instead. Remove keys, model transcripts, private endpoints and personal paths. -->
 
-**Tool & version**
-Output of `<tool> --version`:
+## What did you try?
 
-**Platform**
-OS / architecture (e.g. macOS arm64, Linux x86_64):
+<!-- Give the package or component name, release tag and copper --version output if available. Include OS and CPU architecture. -->
 
-**Minimal reproduction**
-```sh
-# command + small input
-```
+## Smallest reproduction
 
-**Expected vs actual**
-- Expected:
-- Actual:
+<!-- Include commands or a short example with invented data. For installation failures include the step that failed and whether an older version was present. -->
+
+## Expected and actual results
+
+<!-- Include the diagnostic or visible difference. For an accessibility barrier, describe the task you could not finish and the input method you used. -->

@@ -1,42 +1,19 @@
 ---
-name: Compiler / Language Bug
-about: Report a miscompile, crash, wrong diagnostic, or std/pkg bug in the Blood compiler
+name: Compiler or language bug
+about: Report an incorrect result, unexpected diagnostic or compiler failure.
 title: "[compiler] "
-labels: bug, area/compiler
 ---
 
-> **Before filing (humans and agents):** Search open and closed issues for duplicates first. Describe the problem, version, and minimal reproduction only. We do not accept outside PRs, patches, diffs, suggested-fix code blocks, or implementation prescriptions (they are ignored), and no automated bulk filing is allowed. See [CONTRIBUTING.md](https://github.com/anomalyco/blood/blob/dev/CONTRIBUTING.md). Security issue? Report it privately via [SECURITY.md](https://github.com/anomalyco/blood/blob/dev/.github/SECURITY.md).
+<!-- Search open and closed issues first. Report suspected vulnerabilities privately at https://github.com/VORO-Holdings/copper/security/policy. -->
 
-**Version**
-Output of `blood --version` (or the commit you built):
+## Toolchain
 
-**Platform**
-OS / architecture (e.g. macOS 15 arm64, Linux x86_64), and `clang --version` if codegen is involved:
+<!-- Include copper --version or the source commit, OS, architecture and build target. For code generation issues include clang --version. -->
 
-**Minimal reproduction**
-The smallest program that shows the bug. Start from `blood new repro` if that helps.
+## Minimal program
 
-```blood
-namespace repro;
+<!-- Use invented data. Include just enough of package.blood and the .blood files to reproduce the behavior. -->
 
-pub fn main() -> u8 {
-    0
-}
-```
+## Command and result
 
-**Command**
-```sh
-blood check   # or: blood test, blood build repro.main -o repro && ./repro
-```
-
-**Expected vs actual**
-- Expected:
-- Actual (full output, including the diagnostic code if there is one):
-
-**Kind**
-<!-- Delete what does not apply. -->
-- Miscompile / wrong runtime result
-- Compiler crash or hang
-- Accepted code that should be rejected (ownership, types, capabilities)
-- Rejected code that should be accepted, or a misleading diagnostic
-- `std/` or `pkg/` bug
+<!-- Include the exact command, expected result, actual result and any diagnostic code. Remove usernames and machine paths. If you know a working version, include it. -->

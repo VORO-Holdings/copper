@@ -1,5 +1,8 @@
 blank_issues_enabled: false
 contact_links:
-  - name: Report a security vulnerability
-    url: https://github.com/anomalyco/blood/security/advisories/new
-    about: Report vulnerabilities privately through GitHub Security Advisories. Do not open a public issue.
+  - name: Report a security concern privately
+    url: https://github.com/VORO-Holdings/copper/security/policy
+    about: Read the private reporting instructions before sharing any details.
+  - name: Contribute to Copper
+    url: https://github.com/VORO-Holdings/copper/blob/main/CONTRIBUTING.md
+    about: Fork the project, run focused checks and submit a pull request.

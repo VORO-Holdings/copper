@@ -1,44 +1,44 @@
-# Copper
+# Copper and upstream Blood
 
-**VORO OS developer edition** · Native systems language and integrated Cassie coding assistant.
+Copper is the public VORO fork of [Blood v0.0.30](https://github.com/anomalyco/blood/tree/c28f09053cb2fdabfd3bd6ee6aa8222ad3614309). See the [Copper README](../../README.md) for the SDK installer, [Cassie](../../apps/cassie/) for the coding assistant and [CONTRIBUTING.md](../../CONTRIBUTING.md) to submit a pull request.
 
-Copper is a private derivative of Blood v0.0.30. The compiler lineage, MIT license, and upstream documentation are preserved. Start with [Copper setup and Cassie usage](COPPER.md). The Cassie workspace package is in [`apps/cassie`](apps/cassie/).
+The reference below describes upstream Blood. Its release channels and installation commands apply to that project. Copper retains the upstream MIT license and third-party notices.
 
 ## Upstream Blood project
 
 <div align="center">
 
-<img src="docs/assets/blood.svg" alt="Blood" width="320">
+<img src="../../docs/assets/blood.svg" alt="Blood" width="320">
 
 **A stupidly fast language for building anything.**
 
-[Website](https://blood-lang.org) · [Get started](#get-started) · [Guide](docs/guide/README.md) · [Examples](examples/README.md)
+[Website](https://blood-lang.org) · [Get started](#get-started) · [Guide](../../docs/guide/README.md) · [Examples](../../examples/README.md)
 
 </div>
 
 <p align="center">
-  <a href="README.md">English</a> |
-  <a href="README.zh.md">简体中文</a> |
-  <a href="README.zht.md">繁體中文</a>
+  <a href="../../README.md">English</a> |
+  <a href="../../README.zh.md">简体中文</a> |
+  <a href="../../README.zht.md">繁體中文</a>
 </p>
 
 https://github.com/user-attachments/assets/57507bdd-90f0-4909-9957-9301376fa681
 
 > [!WARNING]
 > **Blood is early pre-alpha and will change a lot, with no backward compatibility before 1.0.**
-> The ownership checker has [known gaps](.github/SECURITY.md#what-blood-does-and-doesnt-protect). For cryptography and TLS, see [Cryptography and TLS](#cryptography-and-tls).
+> The ownership checker has [known gaps](../../.github/SECURITY.md#what-blood-does-and-doesnt-protect). For cryptography and TLS, see [Cryptography and TLS](#cryptography-and-tls).
 
 Blood is a general-purpose programming language. It compiles to native code and WebAssembly.
 
 - **Incremental checks.** `blood check` reuses earlier results, and `blood test` skips tests whose results can't have changed. In Blood's own 3.6 million lines, checking a one-line change to a compiler function took about 0.2 seconds.
 - **Easy to test.** Functions list the services they use, such as the file system or the clock, so tests can replace them. The compiler resolves service calls at compile time.
   - **Property-based testing** runs a test with generated input and shrinks failures to small examples.
-  - **Model checking** tests a condition in every reachable state of a finite model, using the [`verify`](pkg/verify/) library.
+  - **Model checking** tests a condition in every reachable state of a finite model, using the [`verify`](../../pkg/verify/) library.
 - **Memory safety.** Blood checks ownership at compile time, with no garbage collector and no lifetime parameters.
 - **Structured concurrency.** Tasks can race, run in parallel or have a time limit. A scope waits for all of its tasks before it returns.
 - **Compile-time code generation.** `@derive` generates JSON, command-line and HTTP code.
 - **Batteries included.** The repository includes libraries for [native UI, SQL, HTTP and more](#batteries-included).
-- **Small WebAssembly.** Our benchmark module is [25% to 27% smaller than the Rust version](bench/wasm/README.md#size) after gzip compression.
+- **Small WebAssembly.** Our benchmark module is [25% to 27% smaller than the Rust version](../../bench/wasm/README.md#size) after gzip compression.
 
 ## Get started
 
@@ -64,13 +64,13 @@ Set up Blood from https://github.com/anomalyco/blood and read its skill.
 | macOS 15+ on Apple Silicon | Xcode Command Line Tools (Apple Clang 17+ or Clang 18+) |
 | Linux x86-64 | glibc 2.27+, Clang 16+, an Intel Haswell or AMD Zen CPU or newer |
 | Linux arm64 | glibc 2.27+, Clang 18+, an AWS Graviton2 or Raspberry Pi 5 CPU or newer |
-| Windows 10/11 x86-64 | Experimental, see the [Windows guide](docs/windows-bootstrap.md) |
+| Windows 10/11 x86-64 | Experimental, see the [Windows guide](../../docs/windows-bootstrap.md) |
 
-To build for older CPUs, set `BLOOD_CPU=generic`. WebAssembly builds need `wasm-ld`. See [`docs/targets.md`](docs/targets.md) for all `--target` values.
+To build for older CPUs, set `BLOOD_CPU=generic`. WebAssembly builds need `wasm-ld`. See [`docs/targets.md`](../../docs/targets.md) for all `--target` values.
 
 On macOS and Linux, `blood update` installs the latest release, and Blood downloads the compiler version a project pins if you don't have it. On Windows, run the installer again. To migrate a project across releases on macOS or Linux, run `blood rewrite --to X.Y.Z` (preview; add `--apply` to write); see `blood guide upgrading`. Blood sends no usage data and never checks for updates by itself.
 
-Starting in v0.0.23, Blood keeps its cache outside your projects, in `~/.cache/blood` (`%LOCALAPPDATA%\blood\cache` on Windows). See [how to move, limit or clear it](docs/compiler-workflow.md#the-cache).
+Starting in v0.0.23, Blood keeps its cache outside your projects, in `~/.cache/blood` (`%LOCALAPPDATA%\blood\cache` on Windows). See [how to move, limit or clear it](../../docs/compiler-workflow.md#the-cache).
 
 ## Examples
 
@@ -133,9 +133,9 @@ Blood has its own libraries for native UI, databases, networking, data formats, 
 
 The `ui` library draws native windows on the GPU and includes controls, layout, text and animation.
 
-<img src="docs/assets/ui.png" alt="A release checklist app with four switches, a progress bar and a Publish button" width="400">
+<img src="../../docs/assets/ui.png" alt="A release checklist app with four switches, a progress bar and a Publish button" width="400">
 
-This code draws the switches and the button, and handles their clicks. The [whole app](pkg/ui/examples/checklist.blood) is 59 lines.
+This code draws the switches and the button, and handles their clicks. The [whole app](../../pkg/ui/examples/checklist.blood) is 59 lines.
 
 ```rust
 v.col("card", ui.Box { style: card }) { mut v =>
@@ -164,11 +164,11 @@ git clone https://github.com/anomalyco/blood && cd blood
 blood run ui.checklist.main
 ```
 
-On macOS, `ui` needs Xcode Command Line Tools 16.3 or newer. On Linux, it needs Clang 19 or newer, a Vulkan driver, `wgpu-native` v29 in `/usr/local`, and the development packages for Wayland, XCB, xkbcommon, FreeType, HarfBuzz and Fontconfig. Browser apps use the separate [`ui.web`](pkg/ui/web/) package.
+On macOS, `ui` needs Xcode Command Line Tools 16.3 or newer. On Linux, it needs Clang 19 or newer, a Vulkan driver, `wgpu-native` v29 in `/usr/local`, and the development packages for Wayland, XCB, xkbcommon, FreeType, HarfBuzz and Fontconfig. Browser apps use the separate [`ui.web`](../../pkg/ui/web/) package.
 
 ### SQL
 
-`sql` maps query results to structs. This example uses `bsqlite`, a SQLite implementation written in Blood. There is also a PostgreSQL client. To use it in a project, [add the packages](docs/guide/packages.md) `sql` and `sql.sqlite`.
+`sql` maps query results to structs. This example uses `bsqlite`, a SQLite implementation written in Blood. There is also a PostgreSQL client. To use it in a project, [add the packages](../../docs/guide/packages.md) `sql` and `sql.sqlite`.
 
 ```rust
 @derive(sql.Row)
@@ -217,24 +217,24 @@ test "get a user" {
 
 | Area | Packages |
 |---|---|
-| Apps and terminals | [`ui`](pkg/ui/), [`tui`](pkg/tui/), [`terminal`](pkg/terminal/), [`vt`](pkg/vt/), [`motion`](pkg/motion/) |
-| Databases | [`sql`](pkg/sql/), [`bsqlite`](pkg/bsqlite/), [`pg`](pkg/pg/), [`redis`](pkg/redis/), [`kv`](pkg/kv/) |
-| Networking and monitoring | [`http`](pkg/http/), [`grpc`](pkg/grpc/), [`jsonrpc`](pkg/jsonrpc/), [`otel`](pkg/otel/), [`metrics`](pkg/metrics/) |
-| Cryptography and TLS | [`crypto`](pkg/crypto/), [`crypto.awslc`](pkg/crypto/awslc/), [`tls`](pkg/tls/), [`tls.awslc`](pkg/tls/awslc/), [`jwt`](pkg/jwt/) |
-| Data formats | [`toml`](pkg/toml/), [`yaml`](pkg/yaml/), [`csv`](pkg/csv/), [`cbor`](pkg/cbor/), [`msgpack`](pkg/msgpack/), [`proto`](pkg/proto/), [`md`](pkg/md/) |
-| Compression and archives | [`std.compress`](std/compress/) (deflate, gzip, zstd), [`lz4`](pkg/lz4/), [`xz`](pkg/xz/), [`snappy`](pkg/snappy/), [`zip`](pkg/zip/), [`tar`](pkg/tar/) |
-| Text | [`regex`](pkg/regex/), [`diff`](pkg/diff/), [`fuzzy`](pkg/fuzzy/), [`syntax`](pkg/syntax/) |
-| Images, audio and math | [`image`](pkg/image/), [`audio`](pkg/audio/), [`color`](pkg/color/), [`math`](pkg/math/) |
+| Apps and terminals | [`ui`](../../pkg/ui/), [`tui`](../../pkg/tui/), [`terminal`](../../pkg/terminal/), [`vt`](../../pkg/vt/), [`motion`](../../pkg/motion/) |
+| Databases | [`sql`](../../pkg/sql/), [`bsqlite`](../../pkg/bsqlite/), [`pg`](../../pkg/pg/), [`redis`](../../pkg/redis/), [`kv`](../../pkg/kv/) |
+| Networking and monitoring | [`http`](../../pkg/http/), [`grpc`](../../pkg/grpc/), [`jsonrpc`](../../pkg/jsonrpc/), [`otel`](../../pkg/otel/), [`metrics`](../../pkg/metrics/) |
+| Cryptography and TLS | [`crypto`](../../pkg/crypto/), [`crypto.awslc`](../../pkg/crypto/awslc/), [`tls`](../../pkg/tls/), [`tls.awslc`](../../pkg/tls/awslc/), [`jwt`](../../pkg/jwt/) |
+| Data formats | [`toml`](../../pkg/toml/), [`yaml`](../../pkg/yaml/), [`csv`](../../pkg/csv/), [`cbor`](../../pkg/cbor/), [`msgpack`](../../pkg/msgpack/), [`proto`](../../pkg/proto/), [`md`](../../pkg/md/) |
+| Compression and archives | [`std.compress`](../../std/compress/) (deflate, gzip, zstd), [`lz4`](../../pkg/lz4/), [`xz`](../../pkg/xz/), [`snappy`](../../pkg/snappy/), [`zip`](../../pkg/zip/), [`tar`](../../pkg/tar/) |
+| Text | [`regex`](../../pkg/regex/), [`diff`](../../pkg/diff/), [`fuzzy`](../../pkg/fuzzy/), [`syntax`](../../pkg/syntax/) |
+| Images, audio and math | [`image`](../../pkg/image/), [`audio`](../../pkg/audio/), [`color`](../../pkg/color/), [`math`](../../pkg/math/) |
 
 ### Tools
 
-The `blood` command builds, checks, lints, tests, benchmarks and profiles code. It also manages packages and includes a language server. [Editor support](editors/README.md) covers VS Code, Zed, Neovim and Sublime Text.
+The `blood` command builds, checks, lints, tests, benchmarks and profiles code. It also manages packages and includes a language server. [Editor support](../../editors/README.md) covers VS Code, Zed, Neovim and Sublime Text.
 
 ## Cryptography and TLS
 
 Blood doesn't pick a crypto or TLS library for you. Packages like `http`, `grpc`, `pg`, `redis` and `jwt` ask for `crypto.Crypto` or `tls.Tls`, and you provide one in `main`:
 
-- **AWS-LC (use this for real apps):** [`crypto.awslc`](pkg/crypto/awslc/) and [`tls.awslc`](pkg/tls/awslc/) wrap [AWS-LC](https://github.com/aws/aws-lc), an audited, production-proven fork of BoringSSL, plus the reference Argon2 library. Blood downloads it automatically and links it into your single binary, with nothing extra to install. Add them with `allow_ffi: true` in `package.blood`. (Our thin wrapper around them is new and hasn't been audited separately.)
+- **AWS-LC (use this for real apps):** [`crypto.awslc`](../../pkg/crypto/awslc/) and [`tls.awslc`](../../pkg/tls/awslc/) wrap [AWS-LC](https://github.com/aws/aws-lc), an audited, production-proven fork of BoringSSL, plus the reference Argon2 library. Blood downloads it automatically and links it into your single binary, with nothing extra to install. Add them with `allow_ffi: true` in `package.blood`. (Our thin wrapper around them is new and hasn't been audited separately.)
 - **Native Blood (in progress, unaudited):** `crypto.Unaudited` and `tls.Unaudited` are our own pure-Blood versions, with no C code. They're still in progress and haven't been audited yet, so use them for tests and experiments only (same for `std.crypto`, BLAKE3, `bls`, `kzg`, `merkle` and `secp256k1`).
 - **No TLS:** `tls.Disabled` turns TLS off and rejects any TLS connection, for apps that only talk plain local `http://` or to an unencrypted database.
 
@@ -248,17 +248,17 @@ provide { crypto.awslc.Sys, crypto.awslc.Live, tls.awslc.Sys, tls.awslc.Live } {
 
 | Directory | Contents |
 |---|---|
-| [`examples/`](examples/README.md) | Small programs |
-| [`apps/`](apps/) | Applications including [`bgrep`](apps/bgrep/), [`bfd`](apps/bfd/) and [`bjq`](apps/bjq/) |
-| [`std/`](std/) | Standard library |
-| [`pkg/`](pkg/) | First-party packages |
-| [`editors/`](editors/README.md) | Editor setup for VS Code, Zed, Neovim and Sublime Text |
-| [`compiler/`](compiler/) | Self-hosting compiler |
-| [`bench/wasm/`](bench/wasm/README.md) | WebAssembly benchmarks |
-| [`skills/blood/`](skills/blood/SKILL.md) | Instructions for coding agents |
+| [`examples/`](../../examples/README.md) | Small programs |
+| [`apps/`](../../apps/) | Applications including [`bgrep`](../../apps/bgrep/), [`bfd`](../../apps/bfd/) and [`bjq`](../../apps/bjq/) |
+| [`std/`](../../std/) | Standard library |
+| [`pkg/`](../../pkg/) | First-party packages |
+| [`editors/`](../../editors/README.md) | Editor setup for VS Code, Zed, Neovim and Sublime Text |
+| [`compiler/`](../../compiler/) | Self-hosting compiler |
+| [`bench/wasm/`](../../bench/wasm/README.md) | WebAssembly benchmarks |
+| [`skills/blood/`](../../skills/blood/SKILL.md) | Instructions for coding agents |
 
 ## Issues and license
 
-Bug reports and ideas are welcome in [issues](https://github.com/anomalyco/blood/issues). We're not taking outside pull requests. Report security problems [privately](.github/SECURITY.md).
+For Copper, [open an issue](https://github.com/VORO-Holdings/copper/issues), [submit a pull request](../../CONTRIBUTING.md) or [report a security concern privately](../../.github/SECURITY.md). For upstream Blood, see its [contribution policy](https://github.com/anomalyco/blood/blob/c28f09053cb2fdabfd3bd6ee6aa8222ad3614309/CONTRIBUTING.md).
 
-Blood is [MIT licensed](LICENSE).
+Blood is [MIT licensed](../../LICENSE).
