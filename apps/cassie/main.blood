@@ -1,0 +1,61 @@
+namespace cassie
+
+priv const HELP: str = "Copper | Cassie\n\n  cassie tui             Interactive coding workspace\n  cassie ask PROMPT      Generate a reviewable answer\n  cassie code PROMPT     Request reviewable raw Copper source\n  cassie models          Discover available models\n  cassie version         Show package version\n\nEnvironment: COPPER_BASE_URL (default: local Ollama /v1), COPPER_MODEL, COPPER_API_KEY (optional), COPPER_ALLOW_HTTP=1 (keyless non-loopback HTTP only).\nNo automatic execution or file edits. Redirect reviewed output to a file if desired.\n"
+
+priv fn print_line(s: str) needs { std.sys.Stdio } {
+    std.sys.Stdio.write_out("$s\n") ?? ()
+}
+
+priv fn cli(args: Vec<str>) -> u8 needs { std.sys.Env, std.sys.Stdio, std.sys.Process } {
+    let cmd = if args.is_empty() { "help" } else { args[0].clone() }
+    if cmd == "help" || cmd == "--help" || cmd == "-h" {
+        print_line(HELP)
+        return 0u8
+    }
+    if cmd == "version" || cmd == "--version" {
+        print_line(VERSION)
+        return 0u8
+    }
+    let cfg = config_from_env()
+    if cmd == "models" {
+        return try {
+            let ids = list_models(cfg)?
+            for id in ids { print_line(terminal.sanitize_visible(id)) }
+            0u8
+        } catch {
+            err => {
+                std.sys.Stdio.eprintln(error_message(err))
+                1u8
+            },
+        }
+    }
+    if (cmd == "ask" || cmd == "code") && args.len() > 1u64 {
+        let words: Vec<str> = []
+        for i in 1u64..args.len() { words.push(args[i].clone()) }
+        let requested = std.text.join(words, " ")
+        let question = if cmd == "code" { "$requested\n\nReturn only raw Copper source without Markdown fences or explanation. Do not execute it." } else { requested }
+        return try {
+            let answer = generate(cfg, question)?
+            for line in answer.lines() { print_line(terminal.sanitize_visible(line)) }
+            0u8
+        } catch {
+            err => {
+                std.sys.Stdio.eprintln(error_message(err))
+                1u8
+            },
+        }
+    }
+    std.sys.Stdio.eprintln(HELP)
+    2u8
+}
+
+pub fn main() -> u8 {
+    provide { std.sys.Host, std.os.Libc, std.os.ExitCleanup, terminal.HostSys, terminal.TermWakeCtlSys } {
+        let args = std.os.args()
+        if args.is_empty() || args[0] == "tui" {
+            run_tui(config_from_env())
+        } else {
+            cli(args)
+        }
+    }
+}

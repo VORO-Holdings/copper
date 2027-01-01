@@ -1,0 +1,7 @@
+Package {
+    name: "voro-cashflow"
+    src: "."
+    entry: "voro_cashflow.main"
+    caps: [.Env, .Stdio]
+    test_caps: []
+}

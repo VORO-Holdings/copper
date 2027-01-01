@@ -1,0 +1,28 @@
+namespace cassie
+
+test "secure endpoint permits HTTPS" {
+    assert valid_base(Config { base: "https://api.openai.com/v1", model: "model", key: "token", allow_http: false })
+}
+
+test "loopback works without cloud" {
+    assert valid_base(Config { base: "http://127.0.0.1:11434/v1", model: "local", key: "", allow_http: false })
+}
+
+test "untrusted plaintext remote is denied" {
+    assert !valid_base(Config { base: "http://remote.test/v1", model: "model", key: "", allow_http: false })
+    assert !valid_base(Config { base: "http://localhost.evil.test/v1", model: "model", key: "", allow_http: false })
+    assert !valid_base(Config { base: "http://remote.test/v1", model: "model", key: "token", allow_http: true })
+}
+
+test "explicit keyless HTTP is supported" {
+    assert valid_base(Config { base: "http://192.168.1.10:8080/v1", model: "local", key: "", allow_http: true })
+}
+
+test "URL credentials and fragments are refused" {
+    assert !valid_base(Config { base: "https://user@host/v1", model: "model", key: "", allow_http: false })
+    assert !valid_base(Config { base: "https://host/v1#fragment", model: "model", key: "", allow_http: false })
+}
+
+test "valid OpenAI compatible completion decodes" {
+    assert decode_completion("{\"choices\":[{\"message\":{\"role\":\"assistant\",\"content\":\"fn add() {}\"}}]}")? == "fn add() {}"
+}

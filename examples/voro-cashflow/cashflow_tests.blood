@@ -1,0 +1,21 @@
+namespace voro_cashflow
+
+test "positive net cashflow uses integer cents" {
+    let .Some(result) = summarize(120_000u64, 35_500u64) else { assert false; return }
+    assert result.net_cents == 84_500i64
+}
+
+test "expenses may exceed gross" {
+    let .Some(result) = summarize(1u64, 2u64) else { assert false; return }
+    assert result.net_cents == -1i64
+}
+
+test "zero is a valid observed amount" {
+    let .Some(result) = summarize(0u64, 0u64) else { assert false; return }
+    assert result.net_cents == 0i64
+}
+
+test "out of range inputs fail closed" {
+    assert summarize(9_223_372_036_854_775_808u64, 0u64) is .None
+    assert summarize(0u64, 9_223_372_036_854_775_808u64) is .None
+}
