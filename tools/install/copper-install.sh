@@ -3,7 +3,7 @@
 set -eu
 umask 077
 version=0.1.0
-tag=copper-v0.1.0
+tag=copper-sdk-v0.1.0
 repo=VORO-Holdings/copper
 asset=Copper-0.1.0-macos-arm64.tar.gz
 root=${COPPER_HOME:-"$HOME/.copper"}
@@ -46,7 +46,7 @@ stage=$(mktemp -d "$root/.stage.XXXXXXXX") || die 'cannot create staging directo
 if [ -z "$archive" ]; then
   [ -z "$checksums" ] || die '--checksums requires --archive'
   release="https://github.com/$repo/releases/download/$tag"
-  curl -fLsS --retry 2 --connect-timeout 15 --max-time 600 "$release/$asset" -o "$stage/$asset" || die 'archive download failed'
+  # The release ships bounded-size parts to keep downloads reliable.\n  : > "$stage/$asset"\n  for suffix in aa ab ac ad ae af ag; do\n    curl -fLsS --retry 2 --connect-timeout 15 --max-time 300 "$release/$asset.part-$suffix" -o "$stage/part-$suffix" || die "archive part $suffix download failed"\n    cat "$stage/part-$suffix" >> "$stage/$asset" || die 'archive assembly failed'\n  done
   curl -fLsS --retry 2 --connect-timeout 15 --max-time 60 "$release/SHA256SUMS.txt" -o "$stage/SHA256SUMS.txt" || die 'checksum download failed'
   archive="$stage/$asset"
   checksums="$stage/SHA256SUMS.txt"
