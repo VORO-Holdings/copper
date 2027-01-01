@@ -4,7 +4,7 @@ Carbon renders ten HTML components using Copper and the pure `html` package. It 
 
 ## Build from the source root or the standalone starter
 
-Use the Apple Silicon [Copper SDK](https://github.com/VORO-Holdings/copper/releases/tag/copper-sdk-v0.1.1). Run the commands from the directory containing `workspace.blood`. The starter includes the matching HTML library and an offline preview in `index.html`.
+Use the Apple Silicon [Copper SDK](https://github.com/VORO-Holdings/copper/releases/tag/copper-sdk-v0.1.2). Run the commands from the directory containing `workspace.blood`. The starter includes the matching HTML library and an offline preview in `index.html`.
 
 ```sh
 copper check apps/carbon-gallery/

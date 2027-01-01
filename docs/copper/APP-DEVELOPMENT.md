@@ -1,6 +1,6 @@
 # Build your first Copper application
 
-[Install the SDK](https://github.com/VORO-Holdings/copper#install) on an Apple Silicon Mac with Apple Command Line Tools. The SDK ships the native compiler and its exact sealed standard library together. Copper SDK 0.1.1 uses Blood 0.0.30 language semantics. You will see `.blood` files and some upstream diagnostic names.
+[Install the SDK](https://github.com/VORO-Holdings/copper#install) on an Apple Silicon Mac with Apple Command Line Tools. The SDK ships the native compiler and its exact sealed standard library together. Copper SDK 0.1.2 uses Blood 0.0.30 language semantics. You will see `.blood` files and some upstream diagnostic names.
 
 ## Start with an executable
 
@@ -35,7 +35,13 @@ From a fresh working directory, copy the sample of interest. These programs use 
 mkdir cashflow && cp -R "${COPPER_HOME:-$HOME/.copper}/current/examples/voro-cashflow/." cashflow/ && (cd cashflow && copper test && copper build -o cashflow && ./cashflow 120000 35500)
 ```
 
-The whole-cent result should contain `"net_cents":84500`.
+The whole-cent result should contain `"net_cents":84500`. For JavaScript, use the optional `--v2` format. Run this inside the copied `cashflow` folder after building it.
+
+```sh
+./cashflow --v2 9007199254740993 9007199254740992
+```
+
+The v2 result preserves the one-cent difference as `"net_cents":"1"`. The SDK includes the JavaScript BigInt reader in `cashflow-v2.mjs`. With Node.js 18 or later, run `node verify-cashflow.mjs ./cashflow` to test both formats across 121 input pairs. See the [research paper](https://voro.capital/research/copper) and [interactive labs](https://voro.capital/research/copper/labs).
 
 ```sh
 mkdir underwriting && cp -R "${COPPER_HOME:-$HOME/.copper}/current/examples/voro-underwriting/." underwriting/ && (cd underwriting && copper test && copper build -o underwriting && ./underwriting 890000 35 142000 37000 9000 6.5 20 15000 20000)
@@ -59,7 +65,7 @@ For a remote provider use HTTPS and supply `COPPER_API_KEY` through your environ
 - If `copper` is missing after reopening a shell, run `export PATH="${COPPER_HOME:-$HOME/.copper}/bin:$PATH"`.
 - A missing compiler toolchain usually means Apple Command Line Tools need installing. Run `xcode-select --install` and finish setup before retrying.
 - If a checksum fails, discard the unverified copy and fetch the same tagged release again. Never substitute a different compiler or standard library.
-- The installer preserves older directories under `versions`. To use a previously installed 0.1.0 for this shell, prepend `$HOME/.copper/versions/0.1.0` to PATH and check `copper --version`. A fresh shell returns to your usual setup.
+- The installer preserves older directories under `versions`. To use a previously installed 0.1.1 for this shell, prepend `$HOME/.copper/versions/0.1.1` to PATH and check `copper --version`. A fresh shell returns to your usual setup.
 - The SDK installer changes no shell configuration. To stop using Copper, remove its PATH entry from your environment. Review any user projects before removing an installation directory.
 
 ## Work on the compiler

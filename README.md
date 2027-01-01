@@ -8,7 +8,7 @@
 
 The VORO systems-language SDK, derived from [Blood](https://github.com/anomalyco/blood) v0.0.30, with Cassie Taylor, VORO SyntheticBeing™, as an integrated coding partner.
 
-![SDK](https://img.shields.io/badge/SDK-0.1.1-B87333) ![Compiler](https://img.shields.io/badge/compiler-0.0.30-464646) ![Platform](https://img.shields.io/badge/macOS-Apple%20Silicon-111111) [![License](docs/copper/brand/license.svg)](LICENSE)
+![SDK](https://img.shields.io/badge/SDK-0.1.2-B87333) ![Compiler](https://img.shields.io/badge/compiler-0.0.30-464646) ![Platform](https://img.shields.io/badge/macOS-Apple%20Silicon-111111) [![License](docs/copper/brand/license.svg)](LICENSE)
 
 [Install](#install) · [Carbon](#carbon-components) · [Developer guide](docs/copper/APP-DEVELOPMENT.md) · [Contribute](CONTRIBUTING.md) · [Discussions](https://github.com/VORO-Holdings/copper/discussions)
 
@@ -16,13 +16,13 @@ The VORO systems-language SDK, derived from [Blood](https://github.com/anomalyco
 
 ## Install
 
-The 0.1.1 developer preview supports Apple Silicon Macs. Install Apple Command Line Tools first with `xcode-select --install` if needed. The command below checks the installer hash. The installer then verifies one complete SDK archive before extracting it. No administrator privileges, model account or shell profile edits are needed.
+The 0.1.2 developer preview supports Apple Silicon Macs. Install Apple Command Line Tools first with `xcode-select --install` if needed. The command below checks the installer hash. The installer then verifies one complete SDK archive before extracting it. No administrator privileges, model account or shell profile edits are needed.
 
 ```sh
-d=$(mktemp -d) && curl -fsSL https://github.com/VORO-Holdings/copper/releases/download/copper-sdk-v0.1.1/install.sh -o "$d/install.sh" && test "$(shasum -a 256 "$d/install.sh" | cut -d' ' -f1)" = d340546adf9e79c9441a0c26a66eb2b66f4a65adb9fc6bc646a345f0fb7d7b5a && sh "$d/install.sh" && export PATH="${COPPER_HOME:-$HOME/.copper}/bin:$PATH"
+d=$(mktemp -d) && curl -fsSL https://github.com/VORO-Holdings/copper/releases/download/copper-sdk-v0.1.2/install.sh -o "$d/install.sh" && test "$(shasum -a 256 "$d/install.sh" | cut -d' ' -f1)" = 1a162a195caf89e431275e02a906d420104ecb001594dd8d225ac395fa8b63df && sh "$d/install.sh" && export PATH="${COPPER_HOME:-$HOME/.copper}/bin:$PATH"
 ```
 
-To use Copper in a new shell, run `export PATH="$HOME/.copper/bin:$PATH"`. Set `COPPER_HOME` before setup to choose a different absolute installation directory. See the [installer source](tools/install/copper-install.sh) and [release notes](docs/copper/RELEASE-0.1.1.md) for offline setup and rollback.
+To use Copper in a new shell, run `export PATH="$HOME/.copper/bin:$PATH"`. Set `COPPER_HOME` before setup to choose a different absolute installation directory. See the [installer source](tools/install/copper-install.sh) and [release notes](docs/copper/RELEASE-0.1.2.md) for offline setup and rollback.
 
 ## Develop apps
 
@@ -30,27 +30,29 @@ To use Copper in a new shell, run `export PATH="$HOME/.copper/bin:$PATH"`. Set `
 copper new hello && cd hello && copper check && copper test && copper run
 ```
 
-Use `copper new my-lib --lib` for a library or `copper new studio --workspace` for multiple packages. Copper keeps Blood’s `.blood` syntax, `package.blood` manifests and `workspace.blood` layout. Some diagnostics use upstream names. The SDK includes the compiler and its matched standard library.
+Use `copper new my-lib --lib` for a library or `copper new studio --workspace` for multiple packages. Copper keeps Blood’s `.blood` syntax, `package.blood` manifests and `workspace.blood` layout. Generated project instructions use `copper`. Some diagnostics retain upstream names. The SDK includes the compiler and its matched standard library.
 
 ## Single-file packages
 
 | Download | Contents |
 | --- | --- |
-| [Complete SDK](https://github.com/VORO-Holdings/copper/releases/download/copper-sdk-v0.1.1/Copper-0.1.1-macos-arm64.tar.gz) | Compiler, sealed standard library, Cassie, all three examples and documentation |
-| [Carbon starter](https://github.com/VORO-Holdings/copper/releases/download/copper-sdk-v0.1.1/Copper-Carbon-0.1.1.tar.gz) | Reusable controls, pure HTML dependency, tests, gallery source and an offline preview |
-| [Cassie](https://github.com/VORO-Holdings/copper/releases/download/copper-sdk-v0.1.1/Copper-Cassie-0.1.1-macos-arm64.tar.gz) | Standalone macOS arm64 coding assistant |
-| [Cashflow](https://github.com/VORO-Holdings/copper/releases/download/copper-sdk-v0.1.1/Copper-Cashflow-0.1.1.tar.gz) | Example CLI with whole-cent arithmetic and four tests |
-| [Underwriting](https://github.com/VORO-Holdings/copper/releases/download/copper-sdk-v0.1.1/Copper-Underwriting-0.1.1.tar.gz) | Example CLI with scenario calculations and five tests |
+| [Complete SDK](https://github.com/VORO-Holdings/copper/releases/download/copper-sdk-v0.1.2/Copper-0.1.2-macos-arm64.tar.gz) | Compiler, sealed standard library, Cassie, all three examples and documentation |
+| [Carbon starter](https://github.com/VORO-Holdings/copper/releases/download/copper-sdk-v0.1.2/Copper-Carbon-0.1.2.tar.gz) | Reusable controls, pure HTML dependency, tests, gallery source and an offline preview |
+| [Cassie](https://github.com/VORO-Holdings/copper/releases/download/copper-sdk-v0.1.2/Copper-Cassie-0.1.2-macos-arm64.tar.gz) | Standalone macOS arm64 coding assistant |
+| [Cashflow](https://github.com/VORO-Holdings/copper/releases/download/copper-sdk-v0.1.2/Copper-Cashflow-0.1.2.tar.gz) | Whole-cent CLI, optional decimal strings, JavaScript reader and seven native tests |
+| [Underwriting](https://github.com/VORO-Holdings/copper/releases/download/copper-sdk-v0.1.2/Copper-Underwriting-0.1.2.tar.gz) | Example CLI with scenario calculations and five tests |
 
-[SHA-256 checksums](https://github.com/VORO-Holdings/copper/releases/download/copper-sdk-v0.1.1/SHA256SUMS.txt) · [All release files](https://github.com/VORO-Holdings/copper/releases/tag/copper-sdk-v0.1.1) · [Source archive](https://github.com/VORO-Holdings/copper/archive/refs/tags/copper-sdk-v0.1.1.tar.gz)
+[SHA-256 checksums](https://github.com/VORO-Holdings/copper/releases/download/copper-sdk-v0.1.2/SHA256SUMS.txt) · [All release files](https://github.com/VORO-Holdings/copper/releases/tag/copper-sdk-v0.1.2) · [Source archive](https://github.com/VORO-Holdings/copper/archive/refs/tags/copper-sdk-v0.1.2.tar.gz)
 
 ## Exact cents in JavaScript
 
-Build the [Cashflow example from source](examples/voro-cashflow/) to try `--v2`. It returns decimal strings that a BigInt reader can subtract exactly. The 0.1.1 archives above contain the earlier numeric-only example. [Try the same inputs in the browser](https://voro.capital/research/copper/labs?lab=probe).
+Build the [Cashflow example from source](examples/voro-cashflow/) to try `--v2`. It returns decimal strings that a BigInt reader can subtract exactly. SDK 0.1.2 and the standalone Cashflow archive include this example and its verifier. The two-argument form still emits numeric JSON. [Try the same inputs in the browser](https://voro.capital/research/copper/labs?lab=probe).
 
 ## Carbon components
 
-Open the [offline component gallery](https://github.com/VORO-Holdings/copper/releases/download/copper-sdk-v0.1.1/Carbon-Gallery.html) in your browser or generate it from the SDK. This command copies the starter into a new working directory and builds it locally.
+Run `copper pkg search carbon` to find the package in the compiler catalog.
+
+Open the [offline component gallery](https://github.com/VORO-Holdings/copper/releases/download/copper-sdk-v0.1.2/Carbon-Gallery.html) in your browser or generate it from the SDK. This command copies the starter into a new working directory and builds it locally.
 
 ```sh
 mkdir my-carbon && cp -R "${COPPER_HOME:-$HOME/.copper}/current/examples/carbon/." my-carbon/ && cd my-carbon && copper test pkg/carbon/ && copper build carbon_gallery.main -o ../carbon-demo && ../carbon-demo > index.html && open index.html

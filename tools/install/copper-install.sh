@@ -2,12 +2,12 @@
 # Copper SDK for Apple Silicon. Pin the archive digest independently of transport.
 set -eu
 umask 077
-version=0.1.1
-tag=copper-sdk-v0.1.1
+version=0.1.2
+tag=copper-sdk-v0.1.2
 repo=VORO-Holdings/copper
-asset=Copper-0.1.1-macos-arm64.tar.gz
+asset=Copper-0.1.2-macos-arm64.tar.gz
 root=${COPPER_HOME:-"$HOME/.copper"}
-pinned=9a0a9ba44e53d46f74286b4109b3d0a420f00f2f72fce30ddada2906dc139e80
+pinned=4039e6947b1f29da34c20e0b30a9e444cfc9317ffac5b8b0d2f5cc0d277c77c9
 archive=
 checksums=
 die() { printf 'copper-install: %s\n' "$*" >&2; exit 1; }
@@ -59,19 +59,29 @@ fi
 actual=$(shasum -a 256 "$archive" | awk '{print $1}')
 [ "$actual" = "$digest" ] || die 'archive SHA-256 mismatch'
 tar -tzf "$archive" > "$stage/members" || die 'cannot list archive'
-awk 'BEGIN {good=1} !/^Copper-0[.]1[.]1(\/|$)/ || /(^|\/)\.\.(\/|$)/ || /[[:cntrl:]]/ {good=0} END{exit !good}' "$stage/members" || die 'unsafe archive path'
+awk 'BEGIN {good=1} !/^Copper-0[.]1[.]2(\/|$)/ || /(^|\/)\.\.(\/|$)/ || /[[:cntrl:]]/ {good=0} END{exit !good}' "$stage/members" || die 'unsafe archive path'
 tar -tvzf "$archive" > "$stage/types" || die 'cannot inspect archive'
 awk 'substr($1,1,1)!="-" && substr($1,1,1)!="d" {bad=1} END{exit bad}' "$stage/types" || die 'unexpected archive entry type'
 target="$root/versions/$version"
 mkdir "$stage/unpack"
 tar -xzf "$archive" -C "$stage/unpack" || die 'extraction failed'
 candidate="$stage/unpack/Copper-$version"
-[ -x "$candidate/copper" ] && [ -x "$candidate/cassie" ] && [ -s "$candidate/std-store/sysroot.k2" ] && [ -s "$candidate/examples/carbon/index.html" ] || die 'incomplete SDK'
+[ -x "$candidate/copper" ] && [ -x "$candidate/cassie" ] && [ -s "$candidate/std-store/sysroot.k2" ] && [ -s "$candidate/examples/carbon/index.html" ] && [ -s "$candidate/examples/voro-cashflow/cashflow-v2.mjs" ] && [ -s "$candidate/examples/voro-cashflow/verify-cashflow.mjs" ] || die 'incomplete SDK'
 if [ -e "$target" ] || [ -L "$target" ]; then
-  [ -d "$target" ] && [ ! -L "$target" ] && [ -f "$target/.archive-sha256" ] && [ "$(cat "$target/.archive-sha256")" = "$digest" ] || die 'release directory exists with different provenance'
-  for check in copper cassie std-store/sysroot.k2 examples/carbon/index.html examples/carbon/workspace.blood examples/carbon/pkg/carbon/components.blood; do
-    [ -f "$target/$check" ] && [ ! -L "$target/$check" ] && cmp -s "$candidate/$check" "$target/$check" || die "modified installation: $check"
-  done
+  [ -d "$target" ] && [ ! -L "$target" ] && [ ! -L "$target/.archive-sha256" ] && [ -f "$target/.archive-sha256" ] && [ "$(cat "$target/.archive-sha256")" = "$digest" ] || die 'release directory exists with different provenance'
+  while IFS= read -r member; do
+    member=${member%/}
+    [ "$member" != "Copper-$version" ] || continue
+    check=${member#Copper-$version/}
+    [ -n "$check" ] || continue
+    [ ! -L "$target/$check" ] || die "unexpected installation link: $check"
+    if [ -d "$candidate/$check" ]; then
+      [ -d "$target/$check" ] || die "modified directory: $check"
+    else
+      [ -f "$target/$check" ] && cmp -s "$candidate/$check" "$target/$check" || die "modified installation: $check"
+    fi
+  done < "$stage/members"
+
 else
   printf '%s\n' "$digest" > "$candidate/.archive-sha256"
   mv "$candidate" "$target"
