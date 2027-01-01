@@ -75,8 +75,8 @@ test "guide: the primer advertises only live verbs, never one the parser refuses
         assert !guide_std_text().contains(word)
     }
     let g = guide_text()
-    assert g.contains("blood show") && g.contains("blood map") && g.contains("blood load .") && g.contains("blood test")
-    assert g.contains("blood check")
+    assert g.contains("copper show") && g.contains("copper map") && g.contains("copper load .") && g.contains("copper test")
+    assert g.contains("copper check")
     // The primer names the product "Blood", never the retired "Blood 2" working title.
     assert g.starts_with("Blood guide") && !g.contains("Blood 2")
     let gs = guide_std_text()
@@ -825,7 +825,7 @@ test "blood guide std: NoStore overview pointer, <=6KiB typed std card, JSON, an
 
         let ov = drive_run_default(mut disk, ["guide"], "nonexistent-store", id.clone())
         assert ov.code == 0u8 && ov.text.len() <= GUIDE_BYTE_CAP
-        assert ov.text.contains("blood guide std") && ov.text.contains("try { f()? }")
+        assert ov.text.contains("copper guide std") && ov.text.contains("try { f()? }")
         assert ov.text.contains("CLI: $GUIDE_CLI_MAIN\n")
 
         let card = drive_run_default(mut disk, ["guide", "std"], "nonexistent-store", id.clone())
