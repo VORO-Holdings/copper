@@ -685,7 +685,7 @@ test "cli_parse: build --cdylib --emit-header, --emit-ir, --std-store and profil
     assert try { let _ = pa(["profile", "a.blood", "b.blood"])?; false } catch { e => e is CliError.ExtraOperand { .. } }
     assert cli_help_all().contains("--emit-header")
     assert has_flag_token(cli_help_all(), "--emit")
-    assert !has_flag_token(help_line_for_verb(cli_help_all(), "  blood build"), "--staticlib")
+    assert !has_flag_token(help_line_for_verb(cli_help_all(), "  copper build"), "--staticlib")
 }
 
 test "cli_parse: --emit-header rejects missing or flag-like next token while keeping inline, dash, and prefixed paths" {
@@ -741,9 +741,9 @@ test "cli_parse: guide accepts optional non-empty topic, rejects empty topic and
     assert pa(["guide", "overview"])?.cmd is Command.Guide { topic: "overview" }
     assert pa(["guide", "list"])?.cmd is Command.Guide { topic: "list" }
     assert pa(["guide", "ownership"])?.cmd is Command.Guide { topic: "ownership" }
-    assert cli_usage().contains("blood guide list")
-    assert cli_usage().contains("blood rewrite --to VERSION")
-    assert cli_usage().contains("blood guide upgrading")
+    assert cli_usage().contains("copper guide list")
+    assert cli_usage().contains("copper rewrite --to VERSION")
+    assert cli_usage().contains("copper guide upgrading")
     assert verb_help("rewrite").contains("blood guide upgrading")
     assert try { let _ = pa(["guide", ""])?; false } catch {
         CliError.BadOperand { verb: "guide", arg: "", want } => want.contains("'overview'") && want.contains("std") && want.contains("list")
@@ -1539,7 +1539,7 @@ test "cli_parse: removed placeholder flags are absent from help and fail with Un
     let usage = cli_usage()
     let all = cli_help_all()
     for i in 0..VERB_SPECS.len() {
-        assert help_line_for_verb(all, "  blood ${VERB_SPECS[i].verb}") != ""
+        assert help_line_for_verb(all, "  copper ${VERB_SPECS[i].verb}") != ""
     }
 
     // All 6 removed verb-local placeholder flags plus their 2 companion modifiers fail with UnknownFlag.
@@ -1554,7 +1554,7 @@ test "cli_parse: removed placeholder flags are absent from help and fail with Un
     ]
     for (verb, flag, argv) in removed_cases {
         assert !has_flag_token(verb_help(verb), flag)
-        assert !has_flag_token(help_line_for_verb(all, "  blood $verb"), flag)
+        assert !has_flag_token(help_line_for_verb(all, "  copper $verb"), flag)
         assert !has_flag_token(help_line_for_verb(usage, "  $verb"), flag)
         assert try { let _ = pa(argv)?; false } catch { e => e is CliError.UnknownFlag { flag: got } && got == flag }
     }
