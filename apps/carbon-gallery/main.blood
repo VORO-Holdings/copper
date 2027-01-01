@@ -21,7 +21,7 @@ priv fn document() -> str {
     <header><div class="wrap bar"><div class="brand">
     <svg width="32" height="32" viewBox="-56 -56 112 112" aria-hidden="true" fill="var(--v-accent)">
     <path d="M40 -36C15 -60 -48 -55 -48 0S15 60 40 36L24 20C6 36 -24 29 -24 0S6 -36 24 -20Z"/><circle cx="40" cy="0" r="9"/></svg>
-    Copper <small>SDK 0.1.1</small></div>
+    Copper <small>SDK 0.1.2</small></div>
     ${carbon.select("Theme", "theme", ["Carbon", "Light", "Dark", "System"], "Carbon")}
     </div></header>
     <main class="wrap">

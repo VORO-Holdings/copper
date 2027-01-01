@@ -101,7 +101,7 @@ test "blood new: CLI parse, NoStore policy, help/guide wiring, and no-project by
         assert (try parse_args(["new", "--workspace=1"], DRIVE_DEFAULT_DB, blood.diag.RenderFormat.Tty)) is Result.Err
         assert cli_usage().contains("new")
         let help_all = cli_help_all()
-        assert help_all.contains("blood new             [PATH] [--name PKG] [--lib | --workspace]")
+        assert help_all.contains("copper new             [PATH] [--name PKG] [--lib | --workspace]")
         let vh = verb_help("new")
         assert vh.contains("[PATH] [--name PKG] [--lib | --workspace]") && vh.contains("--name=") && vh.contains("--lib") && vh.contains("--workspace")
         let g = guide_text()
