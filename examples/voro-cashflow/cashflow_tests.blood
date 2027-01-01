@@ -19,3 +19,18 @@ test "out of range inputs fail closed" {
     assert summarize(9_223_372_036_854_775_808u64, 0u64) is .None
     assert summarize(0u64, 9_223_372_036_854_775_808u64) is .None
 }
+
+test "v1 retains numeric values by default" {
+    let .Some(result) = summarize(120000u64, 35500u64) else { assert false; return }
+    assert std.json.encode<Summary>(result) == "{\"gross_cents\":120000,\"expense_cents\":35500,\"net_cents\":84500}"
+}
+
+test "v2 preserves adjacent integers across the binary64 boundary" {
+    let .Some(result) = summarize(9007199254740993u64, 9007199254740992u64) else { assert false; return }
+    assert encode_v2(result) == "{\"schema\":\"voro.cashflow.v2\",\"gross_cents\":\"9007199254740993\",\"expense_cents\":\"9007199254740992\",\"net_cents\":\"1\"}"
+}
+
+test "v2 retains the largest negative net and canonical zero" {
+    let .Some(result) = summarize(0u64, 9223372036854775807u64) else { assert false; return }
+    assert encode_v2(result) == "{\"schema\":\"voro.cashflow.v2\",\"gross_cents\":\"0\",\"expense_cents\":\"9223372036854775807\",\"net_cents\":\"-9223372036854775807\"}"
+}
