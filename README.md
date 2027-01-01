@@ -44,6 +44,10 @@ Use `copper new my-lib --lib` for a library or `copper new studio --workspace` f
 
 [SHA-256 checksums](https://github.com/VORO-Holdings/copper/releases/download/copper-sdk-v0.1.1/SHA256SUMS.txt) · [All release files](https://github.com/VORO-Holdings/copper/releases/tag/copper-sdk-v0.1.1) · [Source archive](https://github.com/VORO-Holdings/copper/archive/refs/tags/copper-sdk-v0.1.1.tar.gz)
 
+## Exact cents in JavaScript
+
+Build the [Cashflow example from source](examples/voro-cashflow/) to try `--v2`. It returns decimal strings that a BigInt reader can subtract exactly. The 0.1.1 archives above contain the earlier numeric-only example. [Try the same inputs in the browser](https://voro.capital/research/copper/labs?lab=probe).
+
 ## Carbon components
 
 Open the [offline component gallery](https://github.com/VORO-Holdings/copper/releases/download/copper-sdk-v0.1.1/Carbon-Gallery.html) in your browser or generate it from the SDK. This command copies the starter into a new working directory and builds it locally.
