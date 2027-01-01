@@ -98,6 +98,7 @@ Gzip, Deflate and Zstandard are in `std.compress`.
 
 ## Interfaces
 
+- `carbon` (early): HTML components and theme tokens for Copper applications
 - `ui`: native windows on macOS, Linux and Windows, plus iOS, Android and the web
 - `ui.app`: runs a desktop `ui` app
 - `ui.desktop`: file dialogs, links, dock badges and notifications on macOS; dialogs and links on Windows

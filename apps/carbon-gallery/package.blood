@@ -1,0 +1,9 @@
+Package {
+    name: "carbon-gallery"
+    src: "."
+    entry: "carbon_gallery.main"
+    caps: [.Stdio]
+    test_caps: []
+    deps: [Dep { name: "carbon" }]
+    ffi: Ffi {}
+}

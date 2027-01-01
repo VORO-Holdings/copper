@@ -1,0 +1,24 @@
+namespace carbon_gallery
+
+priv fn illustration() -> str {
+    """
+    <svg class="art" aria-hidden="true" viewBox="0 0 480 300" fill="none">
+    <defs>
+     <linearGradient id="band"><stop stop-color="#5e351f"/><stop offset=".3" stop-color="#c48757"/><stop offset=".48" stop-color="#f6cfa7"/><stop offset=".5" stop-color="#a55e32"/><stop offset=".85" stop-color="#67381f"/><stop offset="1" stop-color="#cd946e"/></linearGradient>
+     <linearGradient id="metal" x1="0" y1=".14" x2="1" y2=".75"><stop stop-color="#773a1e"/><stop offset=".25" stop-color="#d79862"/><stop offset=".46" stop-color="#f5ce9d"/><stop offset=".68" stop-color="#c47d48"/><stop offset="1" stop-color="#61341a"/></linearGradient>
+     <linearGradient id="glass" x2=".85" y2=".4"><stop stop-color="#65412e"/><stop offset=".7" stop-color="#231c18"/><stop offset="1" stop-color="#151412"/></linearGradient>
+     <pattern id="grid" width="36" height="20" patternUnits="userSpaceOnUse"><path d="M0 0L36 20M36 0L0 20" stroke="var(--v-control)" stroke-width=".55" opacity=".4"/></pattern>
+     <radialGradient id="fade"><stop offset=".3" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient><mask id="mask"><rect width="480" height="300" fill="url(#fade)"/></mask>
+     <path id="slab" d="M100 0Q92 5 100 10L236 84Q244 89 253 84L389 10Q397 5 389 0L253 -74Q244 -79 236 -74Z"/>
+     <g id="plate"><path d="M96 5V13Q96 17 101 20L236 94Q244 99 253 94L389 20Q393 17 393 13V5Z" fill="url(#band)"/><use href="#slab" stroke="#d49b70" stroke-width="1.25"/></g>
+    </defs>
+    <rect width="480" height="300" fill="url(#grid)" mask="url(#mask)"/>
+    <g class="guides" stroke="var(--v-accent)" opacity=".72" stroke-dasharray="3 5"><path d="M37 195L436 0M33 63L440 277M245 0V300M96 61V225M393 61V225"/></g>
+    <use href="#plate" y="181" fill="url(#glass)"/>
+    <use href="#plate" y="136" fill="url(#glass)"/>
+    <use href="#plate" y="91" fill="url(#metal)"/>
+    <g transform="matrix(1 .545 -1 .545 245 96)" fill="#281b14"><path d="M40 -36C15 -60 -48 -55 -48 0S15 60 40 36L24 20C6 36 -24 29 -24 0S6 -36 24 -20Z"/><circle cx="40" cy="0" r="9"/></g>
+    <g class="guides" stroke="var(--v-link)" opacity=".85"><path d="M63 103h12m-6 -6v12m343 74h12m-6 -6v12M75 227h12m-6 -6v12"/></g>
+    </svg>
+    """
+}

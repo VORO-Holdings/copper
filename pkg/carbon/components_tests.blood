@@ -1,0 +1,50 @@
+namespace carbon
+
+test "buttons preserve label boundaries and cannot submit" {
+    let output = button("A & <B>", .Primary, true)
+    assert output.contains("type='button'")
+    assert output.contains(" disabled>")
+    assert output.contains("A &amp; &lt;B&gt;")
+    assert !button("Save", .Secondary, false).contains("disabled")
+    assert button("Next", .Quiet, false).contains("quiet")
+}
+
+test "form fields escape attribute and text contexts" {
+    let output = field("</span>", "it\u{27}s", "' onfocus='x")
+    assert !output.contains("</span></span>")
+    assert output.contains("&#39;")
+    assert !output.contains("onfocus='x")
+    assert output.contains("<label")
+}
+
+test "select handles duplicates and empty menus" {
+    assert select("Desk", "desk", [], "").contains("disabled")
+    let output = select("Desk", "desk", ["A", "<B>", "<B>"], "<B>")
+    assert output.contains("<option>A</option><option selected>&lt;B&gt;</option><option>&lt;B&gt;</option>")
+    assert !select("A", "a", ["A"], "other").contains(" selected")
+}
+
+test "switch retains native focus and checked semantics" {
+    assert toggle("Sync", "sync", true).contains(" checked")
+    assert toggle("Sync", "sync", false).contains("role='switch'")
+    assert !toggle("Sync", "sync", false).contains(" checked")
+}
+
+test "progress is clamped and includes its value in text" {
+    assert progress("Done", 170).contains("value='100'>100%")
+    assert progress("Done", 0).contains("value='0'>0%")
+    assert progress("<Done>", 45).contains("&lt;Done&gt;")
+}
+
+test "semantic colors carry readable text" {
+    assert badge("Ready", .Positive).contains("positive'>Ready")
+    assert badge("Review", .Caution).contains("caution'>Review")
+    assert notice("Fix <this>", .Critical).contains("Fix &lt;this&gt;")
+    assert notice("Saved", .Neutral).contains("role='status'")
+}
+
+test "documentation components keep input literal" {
+    assert metric("Jobs", "1&2").contains("1&amp;2")
+    assert disclosure("<Q>", "a&b").contains("&lt;Q&gt;")
+    assert !code("</code><script>").contains("<script>")
+}

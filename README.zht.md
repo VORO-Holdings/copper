@@ -1,3 +1,5 @@
+> **Copper** 是 VORO 以 Blood 為基礎開發的公開專案。下文介紹上游 Blood。安裝 Copper 請參閱 [Copper 使用說明](README.md)，參與開發請參閱[貢獻指南](CONTRIBUTING.md)。
+
 <div align="center">
 
 <img src="docs/assets/blood.svg" alt="Blood" width="320">
@@ -237,6 +239,6 @@ test "get a user" {
 
 ## 問題回報與授權條款
 
-歡迎在 [issues](https://github.com/anomalyco/blood/issues) 提交 bug 回報與想法。我們目前不接受外部 pull request。安全問題請[私下回報](.github/SECURITY.md)。
+歡迎在 [Copper 問題追蹤頁面](https://github.com/VORO-Holdings/copper/issues) 回報錯誤或提出建議，也歡迎依照[貢獻指南](CONTRIBUTING.md) 提交 pull request。安全問題請[私下回報](.github/SECURITY.md)。
 
 Blood 採用 [MIT 授權條款](LICENSE)。

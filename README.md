@@ -4,92 +4,89 @@
 
 # Copper
 
-**Native development. Your model. Your code.**
+**An open-source systems language and SDK from VORO.**
 
 The VORO systems-language SDK, derived from [Blood](https://github.com/anomalyco/blood) v0.0.30, with Cassie Taylor, VORO SyntheticBeing™, as an integrated coding partner.
 
-![SDK](https://img.shields.io/badge/SDK-0.1.0-B87333) ![Compiler](https://img.shields.io/badge/compiler-0.0.30-464646) ![Platform](https://img.shields.io/badge/macOS-Apple%20Silicon-111111) [![License](docs/copper/brand/license.svg)](LICENSE)
+![SDK](https://img.shields.io/badge/SDK-0.1.1-B87333) ![Compiler](https://img.shields.io/badge/compiler-0.0.30-464646) ![Platform](https://img.shields.io/badge/macOS-Apple%20Silicon-111111) [![License](docs/copper/brand/license.svg)](LICENSE)
 
-[Install](#install) · [Develop apps](#develop-apps) · [Cassie](#cassie) · [Documentation](docs/copper/APP-DEVELOPMENT.md) · [VORO Developers](https://voro.capital/developers) · [Website](https://voro.capital/copper)
+[Install](#install) · [Carbon](#carbon-components) · [Developer guide](docs/copper/APP-DEVELOPMENT.md) · [Contribute](CONTRIBUTING.md) · [Discussions](https://github.com/VORO-Holdings/copper/discussions)
 
 </div>
 
 ## Install
 
-Copper SDK 0.1.0 is an early developer release for Apple Silicon macOS, not a general-availability OS or production-service migration. Install Apple Command Line Tools first (`xcode-select --install`). The pinned installer downloads the release and checks its SHA-256 before installing locally. No administrator access or API key is required for the compiler.
+The 0.1.1 developer preview supports Apple Silicon Macs. Install Apple Command Line Tools first with `xcode-select --install` if needed. The command below checks the installer hash. The installer then verifies one complete SDK archive before extracting it. No administrator privileges, model account or shell profile edits are needed.
 
 ```sh
-d=$(mktemp -d) && curl -fsSL https://github.com/VORO-Holdings/copper/releases/download/copper-sdk-v0.1.0/install-online.sh -o "$d/install-online.sh" && sh "$d/install-online.sh" && export PATH="$HOME/.copper/bin:$PATH"
+d=$(mktemp -d) && curl -fsSL https://github.com/VORO-Holdings/copper/releases/download/copper-sdk-v0.1.1/install.sh -o "$d/install.sh" && test "$(shasum -a 256 "$d/install.sh" | cut -d' ' -f1)" = d340546adf9e79c9441a0c26a66eb2b66f4a65adb9fc6bc646a345f0fb7d7b5a && sh "$d/install.sh" && export PATH="${COPPER_HOME:-$HOME/.copper}/bin:$PATH"
 ```
 
-[Release downloads, multipart archive and SHA-256 checksums](https://github.com/VORO-Holdings/copper/releases/tag/copper-sdk-v0.1.0). For subsequent shells, add `export PATH="$HOME/.copper/bin:$PATH"` to your shell configuration if desired. No shell profile is modified automatically.
+To use Copper in a new shell, run `export PATH="$HOME/.copper/bin:$PATH"`. Set `COPPER_HOME` before setup to choose a different absolute installation directory. See the [installer source](tools/install/copper-install.sh) and [release notes](docs/copper/RELEASE-0.1.1.md) for offline setup and rollback.
 
 ## Develop apps
 
 ```sh
-copper new my-app
-cd my-app
-copper check
-copper test
-copper lint
-copper run
-copper build -o my-app
+copper new hello && cd hello && copper check && copper test && copper run
 ```
 
-Copper preserves Blood source compatibility: `.blood`, `package.blood`, `workspace.blood`, the upstream namespaces and package format. Some inherited diagnostics and scaffolding messages retain the Blood name. The compiler and matching sealed standard library are distributed together. Create libraries with `copper new my-lib --lib` or workspaces with `copper new my-workspace --workspace`.
+Use `copper new my-lib --lib` for a library or `copper new studio --workspace` for multiple packages. Copper keeps Blood’s `.blood` syntax, `package.blood` manifests and `workspace.blood` layout. Some diagnostics use upstream names. The SDK includes the compiler and its matched standard library.
+
+## Single-file packages
+
+| Download | Contents |
+| --- | --- |
+| [Complete SDK](https://github.com/VORO-Holdings/copper/releases/download/copper-sdk-v0.1.1/Copper-0.1.1-macos-arm64.tar.gz) | Compiler, sealed standard library, Cassie, all three examples and documentation |
+| [Carbon starter](https://github.com/VORO-Holdings/copper/releases/download/copper-sdk-v0.1.1/Copper-Carbon-0.1.1.tar.gz) | Reusable controls, pure HTML dependency, tests, gallery source and an offline preview |
+| [Cassie](https://github.com/VORO-Holdings/copper/releases/download/copper-sdk-v0.1.1/Copper-Cassie-0.1.1-macos-arm64.tar.gz) | Standalone macOS arm64 coding assistant |
+| [Cashflow](https://github.com/VORO-Holdings/copper/releases/download/copper-sdk-v0.1.1/Copper-Cashflow-0.1.1.tar.gz) | Example CLI with whole-cent arithmetic and four tests |
+| [Underwriting](https://github.com/VORO-Holdings/copper/releases/download/copper-sdk-v0.1.1/Copper-Underwriting-0.1.1.tar.gz) | Example CLI with scenario calculations and five tests |
+
+[SHA-256 checksums](https://github.com/VORO-Holdings/copper/releases/download/copper-sdk-v0.1.1/SHA256SUMS.txt) · [All release files](https://github.com/VORO-Holdings/copper/releases/tag/copper-sdk-v0.1.1) · [Source archive](https://github.com/VORO-Holdings/copper/archive/refs/tags/copper-sdk-v0.1.1.tar.gz)
+
+## Carbon components
+
+Open the [offline component gallery](https://github.com/VORO-Holdings/copper/releases/download/copper-sdk-v0.1.1/Carbon-Gallery.html) in your browser or generate it from the SDK. This command copies the starter into a new working directory and builds it locally.
+
+```sh
+mkdir my-carbon && cp -R "${COPPER_HOME:-$HOME/.copper}/current/examples/carbon/." my-carbon/ && cd my-carbon && copper test pkg/carbon/ && copper build carbon_gallery.main -o ../carbon-demo && ../carbon-demo > index.html && open index.html
+```
+
+[![Carbon components with buttons, form controls, feedback and source examples](docs/copper/carbon-gallery.png)](pkg/carbon/README.md)
+
+[Carbon API](pkg/carbon/README.md) · [Gallery application](apps/carbon-gallery) · [Application development](docs/copper/APP-DEVELOPMENT.md)
+
+Carbon renders HTML and CSS in Copper. It ships ten components, four themes and keyboard-operable controls. A small embedded script handles the interactive gallery. No external web assets or model calls are needed.
 
 ## Cassie
 
-Cassie is openly synthetic, not a human or legal agent. Use any supported OpenAI-compatible Chat Completions endpoint, including a local model server. Model capabilities and behavior vary.
+Cassie Taylor is VORO’s AI-powered coding assistant. Configure a local OpenAI-compatible model server and replace the example model identifier before starting a conversation.
 
 ```sh
 export COPPER_BASE_URL=http://127.0.0.1:11434/v1
 export COPPER_MODEL=your-installed-model
 cassie models
 cassie tui
-cassie code "Write a Copper package for a JSON records application"
 ```
 
-HTTPS endpoints may use an optional `COPPER_API_KEY` supplied in your environment. Explicitly enabling keyless HTTP to non-loopback hosts requires `COPPER_ALLOW_HTTP=1`. Never commit keys. Cassie returns reviewable proposals; models may emit Markdown fences or incorrect code. Review source before writing it, and run the compiler gates yourself. Cassie does not automatically edit files or execute generated code.
+For remote providers choose HTTPS and supply `COPPER_API_KEY` through your environment. Prompts go to the selected provider. Review suggestions and run the compiler checks before executing generated code.
 
-## Native examples
+## Open development
 
-- [Cashflow](examples/voro-cashflow): whole-cent arithmetic with JSON output and validation tests.
-- [Underwriting](examples/voro-underwriting): deterministic sample financial calculation, tests and JSON output. This example cannot execute trades or commit capital.
-
-```sh
-cd examples/voro-cashflow
-copper test
-copper build -o voro-cashflow
-./voro-cashflow 120000 35500
-```
-
-Expected result: `{"gross_cents":120000,"expense_cents":35500,"net_cents":84500}`.
-
-## Build from source
-
-Use the matching upstream Blood v0.0.30 seed compiler and standard-library store. Preserve their compatibility, and install a supported native target toolchain.
+[Outside pull requests are welcome](CONTRIBUTING.md). [Fork the repository](https://github.com/VORO-Holdings/copper/fork), [report a bug](https://github.com/VORO-Holdings/copper/issues/new/choose) or [discuss a proposal](https://github.com/VORO-Holdings/copper/discussions). Use [private security reporting](.github/SECURITY.md) for suspected vulnerabilities.
 
 ```sh
 git clone https://github.com/VORO-Holdings/copper.git
 cd copper
-blood check apps/cassie/
-blood test apps/cassie/
-blood build cassie.main -o cassie
-blood build blood.drive.main -o copper
-BLOOD_STD_STORE=0 ./copper build --std-store ./std-store-copper
+copper check apps/carbon-gallery/
+copper test pkg/carbon/
+copper build carbon_gallery.main -o ../gallery
 ```
 
-The standard-library store is sealed to the exact compiler binary. Do not use the upstream toolchain update command to update Copper.
-
-## Release scope
-
-The SDK includes the native compiler, sealed standard library, project generator, Cassie CLI/TUI, sample packages, and developer documentation. Apple Silicon is the initial validated target. Linux, Windows, browser/WASM deployment and the full compiler test suite require further validation. The production VORO web and OS runtime migration is separate.
+Read [the architecture](docs/invariants.md) and [compiler workflow](docs/compiler-workflow.md) before modifying the toolchain. The upstream seed for compiler development is Blood 0.0.30. Preserve its matching standard library. Use VORO's tagged releases for SDK updates.
 
 ## Attribution
 
-Copper derives from Blood by Anomaly, pinned to upstream commit `c28f09053cb2fdabfd3bd6ee6aa8222ad3614309`. The original MIT license and third-party notices are retained. This public repository is a clean source snapshot; it does not contain private VORO history or operating records. See [LICENSE](LICENSE), [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) and [upstream documentation](docs/copper/UPSTREAM-README.md).
+Copper derives from Blood by Anomaly, pinned to `c28f09053cb2fdabfd3bd6ee6aa8222ad3614309`. The original MIT license and third-party notices are retained. See [LICENSE](LICENSE), [third-party notices](THIRD-PARTY-NOTICES.md) and [upstream documentation](docs/copper/UPSTREAM-README.md).
 
-[**VORO Holdings**](https://voro.capital) · Ownership with purpose.
-
-Release delivery uses ordered archive parts. The installer assembles them and verifies the full archive hash before extraction.
+[**VORO Holdings**](https://voro.capital) · [Developers](https://voro.capital/developers)

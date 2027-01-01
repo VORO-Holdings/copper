@@ -1,0 +1,126 @@
+namespace carbon_gallery
+
+pub fn main() -> u8 {
+    provide { std.sys.Host, std.os.Libc, std.os.ExitCleanup } {
+        std.sys.Stdio.write_out(document()) ?? return 1u8
+        0u8
+    }
+}
+
+priv fn document() -> str {
+    let page = """
+    <!doctype html>
+    <html lang="en" data-theme="carbon"><head>
+    <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Carbon · Copper components</title>
+    <style>
+    ${carbon.tokens()}
+    ${carbon.styles()}
+    ${layout()}
+    </style></head><body>
+    <header><div class="wrap bar"><div class="brand">
+    <svg width="32" height="32" viewBox="-56 -56 112 112" aria-hidden="true" fill="var(--v-accent)">
+    <path d="M40 -36C15 -60 -48 -55 -48 0S15 60 40 36L24 20C6 36 -24 29 -24 0S6 -36 24 -20Z"/><circle cx="40" cy="0" r="9"/></svg>
+    Copper <small>SDK 0.1.1</small></div>
+    ${carbon.select("Theme", "theme", ["Carbon", "Light", "Dark", "System"], "Carbon")}
+    </div></header>
+    <main class="wrap">
+    <div class="hero"><div><div class="eyebrow">Design system</div>
+    <h1>Carbon</h1><p>Ten components built in Copper. Try the controls, switch themes and inspect the source.</p></div>
+    ${illustration()}
+    </div>
+    <nav class="tabs" aria-label="Gallery"><a href="#components" aria-current="page">Components</a><a href="#tokens">Color tokens</a><a href="#usage">Get started</a></nav>
+    <section data-view id="components" aria-label="Components"><div class="grid">
+    """
+    page.push(controls())
+    page.push(feedback())
+    page.push("</div></section>")
+    page.push(palette())
+    page.push(usage())
+    page.push("""
+    <footer><span>VORO Holdings · Copper</span><a href="https://github.com/VORO-Holdings/copper/tree/main/pkg/carbon">View package on GitHub ↗</a></footer>
+    </main><script>
+    ${interactions()}
+    </script></body></html>
+    """)
+    page
+}
+
+priv fn controls() -> str {
+    """
+    <article id="actions">
+    <div class="title"><h2>Actions</h2><small>01</small></div>
+    <div class="body"><div class="row">${carbon.button("Preview", .Primary, false)}${carbon.button("Reset", .Secondary, false)}</div><div class="row">${carbon.button("Publish", .Primary, true)}</div><p>Preview reads the fields beside it. Reset restores the example.</p></div>
+    <details class="src"><summary>Copper source</summary>${carbon.code("carbon.button(\"Preview\", .Primary, false)\ncarbon.button(\"Reset\", .Secondary, false)\ncarbon.button(\"Publish\", .Primary, true)")}</details>
+    </article>
+    <article id="settings">
+    <div class="title"><h2>Project settings</h2><small>02</small></div>
+    <div class="body">${carbon.field("Project name", "project", "Northstar")}${carbon.select("Build", "mode", ["Debug", "Release"], "Debug")}${carbon.toggle("Offline mode", "local", true)}</div>
+    <details class="src"><summary>Copper source</summary>${carbon.code("carbon.field(\"Project name\", \"project\", \"Northstar\")\ncarbon.select(\"Build\", \"mode\", [\"Debug\", \"Release\"], \"Debug\")\ncarbon.toggle(\"Offline mode\", \"local\", true)")}</details>
+    </article>
+    <article id="response">
+    <div class="title"><h2>Feedback</h2><small>03</small></div>
+    <div class="body"><div class="row">${carbon.badge("Ready", .Positive)}${carbon.badge("Review", .Caution)}</div><div class="row">${carbon.badge("Failed", .Critical)}${carbon.badge("Idle", .Neutral)}</div>${carbon.notice("Northstar · Debug · Offline", .Neutral)}</div>
+    <details class="src"><summary>Copper source</summary>${carbon.code("carbon.badge(\"Ready\", .Positive)\ncarbon.badge(\"Review\", .Caution)\ncarbon.badge(\"Failed\", .Critical)\ncarbon.badge(\"Idle\", .Neutral)\ncarbon.notice(\"Northstar · Debug · Offline\", .Neutral)")}</details>
+    </article>
+    """
+}
+
+priv fn feedback() -> str {
+    """
+    <article id="progress">
+    <div class="title"><h2>Progress</h2><small>04</small></div>
+    <div class="body">${carbon.metric("Build time", "1.24 s")}${carbon.progress("Example build", 50)}<div class="row">${carbon.button("Advance", .Quiet, false)}</div></div>
+    <details class="src"><summary>Copper source</summary>${carbon.code("carbon.metric(\"Build time\", \"1.24 s\")\ncarbon.progress(\"Example build\", 50)\ncarbon.button(\"Advance\", .Quiet, false)")}</details>
+    </article>
+    <article id="help">
+    <div class="title"><h2>Disclosure</h2><small>05</small></div>
+    <div class="body"><div>${carbon.disclosure("What does Copper generate?", "A standalone HTML file with embedded styles. You can open it offline.")}${carbon.disclosure("How do I handle clicks?", "Use a host event listener. A Carbon button never submits a form by default.")}</div></div>
+    <details class="src"><summary>Copper source</summary>${carbon.code("carbon.disclosure(\"What does Copper generate?\", \"A standalone HTML file with embedded styles. You can open it offline.\")\ncarbon.disclosure(\"How do I handle clicks?\", \"Use a host event listener. A Carbon button never submits a form by default.\")")}</details>
+    </article>
+    <article id="snippet">
+    <div class="title"><h2>Code</h2><small>06</small></div>
+    <div class="body">${carbon.code("copper test pkg/carbon/")}<p>Source strings appear as text, including angle brackets and ampersands.</p></div>
+    <details class="src"><summary>Copper source</summary>${carbon.code("carbon.code(\"copper test pkg/carbon/\")")}</details>
+    </article>
+    """
+}
+
+priv fn palette() -> str {
+    let out = "<section id='tokens' data-view aria-label='Color tokens' hidden><div class='grid'>"
+    out.push(colors("Surfaces", ["canvas", "inset", "surface", "panel", "raised", "divider"]))
+    out.push(colors("Type and controls", ["ink", "body", "meta", "control", "line", "focus"]))
+    out.push(colors("Semantic", ["accent", "action", "link", "positive", "caution", "critical"]))
+    out.push("</div></section>")
+    out
+}
+
+priv fn colors(title: str, names: Vec<str>) -> str {
+    let out = "<article><div class='title'><h2>$title</h2></div><ul class='palette'>"
+    for name in names {
+        out.push("<li><span class='sw' data-token='--v-$name' style='background:var(--v-$name)'></span><code>--v-$name</code><span class='hex'></span></li>")
+    }
+    out.push("</ul></article>")
+    out
+}
+
+priv fn usage() -> str {
+    let commands = """
+    copper test pkg/carbon/
+    copper build carbon_gallery.main -o ../gallery
+    ../gallery > ../index.html
+    """
+    let example = """
+    let save = carbon.button("Save", .Primary, false)
+    let label = carbon.badge("Ready", .Positive)
+    """
+    """
+    <section id="usage" data-view hidden><div class="prose">
+    <h2>Build the gallery</h2><p>Run these commands from the Carbon starter or the Copper source root. Open the generated index.html in your browser.</p>
+    ${carbon.code(commands)}
+    <h2>Use a component</h2><p>Add Carbon as a workspace dependency. Include carbon.tokens() and carbon.styles() once in your page, then add the returned markup to the document body.</p>
+    ${carbon.code(example)}
+    <p>Labels and values are escaped. Keep event handling in your application. This example keeps every edit in memory.</p>
+    </div></section>
+    """
+}

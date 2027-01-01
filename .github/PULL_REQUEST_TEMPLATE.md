@@ -1,21 +1,16 @@
-<!-- We're not taking outside pull requests; please open an issue instead. -->
+## What changes for users?
 
-## What and why
+<!-- Describe the problem and how to see the result. Link a related issue if there is one. -->
 
-<!-- What changed, and the problem it solves. -->
+## How did you check it?
 
-Closes #
+<!-- Give the platform, compiler version or commit, exact commands, results and anything left untested. For UI changes include a screenshot, states exercised and keyboard behavior. -->
 
-## Verification
+## Compatibility and review
 
-<!-- Exact commands you ran and their result, e.g. `blood check apps/bgrep/` and `blood test apps/bgrep/`. -->
+<!-- For a breaking change, put Breaking: at the start of a line here and in the commit message. Explain the migration. Mention any new permissions or dependencies. -->
 
-```sh
+- [ ] I checked the diff for private data, credentials, caches and unintended build output.
+- [ ] I included relevant tests, examples, documentation and attribution, or explained what does not apply.
 
-```
-
-## Checklist
-
-- [ ] Focused regression test added (for bug fixes).
-- [ ] `blood check`, focused `blood test` and `blood lint` pass on the code I touched.
-- [ ] No local paths, machine names, secrets or generated files (stores, build outputs, logs) in the diff.
+<!-- Report suspected vulnerabilities privately. See https://github.com/VORO-Holdings/copper/security/policy -->

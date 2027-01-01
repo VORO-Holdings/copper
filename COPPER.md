@@ -1,7 +1,7 @@
-# Copper developer SDK
+# Copper development
 
-Copper is VORO's native application development foundation. The language and compiler derive from Blood v0.0.30; upstream formats and namespaces remain compatible. See [README](README.md) for installation, source build and Cassie usage.
+[Install the SDK](README.md#install) · [Build an app](docs/copper/APP-DEVELOPMENT.md) · [Use Carbon](pkg/carbon/README.md) · [Contribute](CONTRIBUTING.md)
 
-The Apple Silicon SDK is a developer release with a matched sealed standard library. Compiler execution, local model-assisted source generation and native sample packages have been validated. Additional platforms, browser/WASM integration and production runtime migration have separate acceptance gates.
+This is the public development repository for VORO’s fork of Blood. Use the main branch for contributions and tagged releases for reproducible downloads. The current Apple Silicon SDK pairs the Copper compiler with its sealed standard library. Cassie is optional.
 
-Source provenance: upstream Blood `c28f09053cb2fdabfd3bd6ee6aa8222ad3614309`; VORO source snapshot containing the Copper compiler branding, Cassie and examples. Original MIT and third-party notices are preserved.
+The compiler retains Blood 0.0.30 semantics and the upstream package format. Original source revision `c28f09053cb2fdabfd3bd6ee6aa8222ad3614309`. See [attribution](README.md#attribution) and the [0.1.1 release notes](docs/copper/RELEASE-0.1.1.md).
